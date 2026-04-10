@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import dev.brunodsf05.sweetagenda.ui.navigation.NavigationWrapper
 import dev.brunodsf05.sweetagenda.ui.theme.SweetAgendaTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,10 +22,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             SweetAgendaTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-                        Greeting(
-                            name = "Android"
-                        )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) {
+                        NavigationWrapper()
                     }
                 }
             }
