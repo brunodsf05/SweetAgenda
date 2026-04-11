@@ -1,51 +1,59 @@
 package dev.brunodsf05.sweetagenda.ui.navigation
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import dev.brunodsf05.sweetagenda.core.extension.goBack
 import dev.brunodsf05.sweetagenda.core.extension.goTo
+import dev.brunodsf05.sweetagenda.di.AppContainer
+import dev.brunodsf05.sweetagenda.ui.screens.ordercalendar.OrderCalendarScreen
+import dev.brunodsf05.sweetagenda.ui.screens.ordercalendar.OrderCalendarViewModel
+import dev.brunodsf05.sweetagenda.ui.screens.ordereditor.OrderEditorScreen
+import dev.brunodsf05.sweetagenda.ui.screens.ordereditor.OrderEditorViewModel
+import dev.brunodsf05.sweetagenda.ui.screens.ordersperdaylist.OrdersPerDayListScreen
+import dev.brunodsf05.sweetagenda.ui.screens.ordersperdaylist.OrdersPerDayListViewModel
 
 @Composable
 fun NavigationWrapper() {
     val backStack = rememberNavBackStack(Routes.OrderCalendar)
+    val repository = AppContainer.orderRepository
 
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.goBack() },
         entryProvider = entryProvider {
             entry<Routes.OrderCalendar> {
-                Column {
-                    Text("Routes.OrderCalendar")
-                    Button(onClick = { backStack.goTo(Routes.OrdersPerDayList) }) { Text("Open list") }
-                }
+                val viewModel: OrderCalendarViewModel =
+                    viewModel { OrderCalendarViewModel(repository) }
+
+                OrderCalendarScreen(
+                    viewModel = viewModel,
+                    onOpenList = { backStack.goTo(Routes.OrdersPerDayList) }
+                )
             }
 
             entry<Routes.OrdersPerDayList> {
-                Column {
-                    Text("Routes.OrdersPerDayList")
-                    Button(onClick = { backStack.goTo(Routes.OrderEditor(1)) }) { Text("Open 1st") }
-                    Button(onClick = { backStack.goTo(Routes.OrderEditor(2)) }) { Text("Open 2nd") }
-                    Button(onClick = { backStack.goTo(Routes.OrderEditor(3)) }) { Text("Open 3rd") }
-                    Spacer(modifier = Modifier.size(16.dp))
-                    Button(onClick = { backStack.goBack() }) { Text("← Return") }
-                }
+                val viewModel: OrdersPerDayListViewModel =
+                    viewModel { OrdersPerDayListViewModel(repository) }
+
+                OrdersPerDayListScreen(
+                    viewModel = viewModel,
+                    onOpenOrder = { id -> backStack.goTo(Routes.OrderEditor(id)) },
+                    onBack = { backStack.goBack() })
             }
 
             entry<Routes.OrderEditor> { key ->
-                Column {
-                    Text("Routes.OrderEditor ${key.id}")
-                    Spacer(modifier = Modifier.size(16.dp))
-                    Button(onClick = { backStack.goBack() }) { Text("← Return") }
-                }
+                val viewModel: OrderEditorViewModel =
+                    viewModel { OrderEditorViewModel(repository) }
+
+                OrderEditorScreen(
+                    orderId = key.id,
+                    viewModel = viewModel,
+                    onBack = { backStack.goBack() }
+                )
             }
 
             entry<Routes.Error> {

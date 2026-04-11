@@ -1,0 +1,17 @@
+package dev.brunodsf05.sweetagenda.ui.screens.ordersperdaylist
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dev.brunodsf05.sweetagenda.data.model.Order
+import dev.brunodsf05.sweetagenda.data.repository.OrderRepository
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+
+class OrdersPerDayListViewModel(repository: OrderRepository) : ViewModel() {
+    val orders: StateFlow<List<Order>> = repository.getOrders().stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+}
