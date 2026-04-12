@@ -113,7 +113,7 @@ fun OrderEditorScreen(
         Button(
             onClick = {
                 val updatedOrder = Order(
-                    id = orderId.toLong(),
+                    id = orderId,
                     deliveryClientName = clientName,
                     deliveryDateTime = LocalDateTime.parse(deliveryDateTime, formatter),
                     deliveryAddress = deliveryAddress.ifBlank { null },
