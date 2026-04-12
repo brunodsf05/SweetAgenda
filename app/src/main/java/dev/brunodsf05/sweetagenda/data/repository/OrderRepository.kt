@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface OrderRepository {
     fun getOrders(): Flow<List<Order>>
-    fun getOrderById(id: Int): Flow<Order?>
+    fun getOrderById(id: Long): Flow<Order?>
     suspend fun saveOrder(order: Order)
-    suspend fun deleteOrder(id: Int)
+    suspend fun deleteOrder(id: Long)
 }

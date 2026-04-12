@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun OrdersPerDayListScreen(
-    viewModel: OrdersPerDayListViewModel, onOpenOrder: (Int) -> Unit, onBack: () -> Unit
+    viewModel: OrdersPerDayListViewModel, onOpenOrder: (Long) -> Unit, onBack: () -> Unit
 ) {
     val orders by viewModel.orders.collectAsState()
 
@@ -36,8 +36,8 @@ fun OrdersPerDayListScreen(
                         .padding(vertical = 4.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text(order.description, style = MaterialTheme.typography.bodyLarge)
-                        Text(order.date, style = MaterialTheme.typography.bodySmall)
+                        Text(order.description ?: "", style = MaterialTheme.typography.bodyLarge)
+                        Text(order.deliveryDateTime.toString(), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

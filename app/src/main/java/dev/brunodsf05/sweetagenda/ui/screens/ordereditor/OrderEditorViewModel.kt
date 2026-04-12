@@ -13,7 +13,7 @@ class OrderEditorViewModel(private val repository: OrderRepository) : ViewModel(
     private val _order = MutableStateFlow<Order?>(null)
     val order: StateFlow<Order?> = _order.asStateFlow()
 
-    fun loadOrder(id: Int) {
+    fun loadOrder(id: Long) {
         viewModelScope.launch {
             repository.getOrderById(id).collect {
                 _order.value = it

@@ -1,23 +1,49 @@
 package dev.brunodsf05.sweetagenda.data.repository
 
 import dev.brunodsf05.sweetagenda.data.model.Order
+import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import java.time.LocalDateTime
 
 class OrderRepositoryImpl : OrderRepository {
     private val orders = MutableStateFlow(
         listOf(
-            Order(1, "Cake for Birthday", "2023-10-27"),
-            Order(2, "Cookies for Party", "2023-10-28"),
-            Order(3, "Wedding Cake", "2023-10-29")
+            Order(
+                1,
+                "Marcus",
+                LocalDateTime.now(),
+                "Street 123",
+                1000L,
+                OrderStatus.IN_PROGRESS,
+                "Cake for Birthday",
+            ),
+            Order(
+                2,
+                "John",
+                LocalDateTime.now().plusHours(1),
+                "Street 456",
+                2000L,
+                OrderStatus.FINISHED,
+                "Cake for Wedding"
+            ),
+            Order(
+                3,
+                "Daniel",
+                LocalDateTime.now().plusHours(2),
+                "Street 789",
+                3000L,
+                OrderStatus.NOT_STARTED,
+                "Cake for Anniversary"
+            )
         )
     )
 
     override fun getOrders(): Flow<List<Order>> = orders
 
-    override fun getOrderById(id: Int): Flow<Order?> = 
+    override fun getOrderById(id: Long): Flow<Order?> =
         orders.map { list -> list.find { it.id == id } }
 
     override suspend fun saveOrder(order: Order) {
@@ -31,7 +57,7 @@ class OrderRepositoryImpl : OrderRepository {
         }
     }
 
-    override suspend fun deleteOrder(id: Int) {
+    override suspend fun deleteOrder(id: Long) {
         orders.update { list -> list.filterNot { it.id == id } }
     }
 }
