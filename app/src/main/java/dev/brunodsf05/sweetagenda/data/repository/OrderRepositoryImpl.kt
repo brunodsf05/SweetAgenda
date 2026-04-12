@@ -38,6 +38,15 @@ class OrderRepositoryImpl : OrderRepository {
                 3000L,
                 OrderStatus.NOT_STARTED,
                 "Cake for Anniversary"
+            ),
+            Order(
+                4,
+                "Samantha",
+                LocalDateTime.now().withDayOfMonth(1),
+                "Street 789",
+                4000L,
+                OrderStatus.CANCELED,
+                "Cake for Anniversary"
             )
         )
     )
