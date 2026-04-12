@@ -16,15 +16,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import java.time.LocalDate
 
 @Composable
 fun OrdersPerDayListScreen(
-    viewModel: OrdersPerDayListViewModel, onOpenOrder: (Long) -> Unit, onBack: () -> Unit
+    date: LocalDate,
+    viewModel: OrdersPerDayListViewModel,
+    onOpenOrder: (Long) -> Unit,
+    onBack: () -> Unit
 ) {
     val orders by viewModel.orders.collectAsState()
 
     Column(modifier = Modifier.padding(16.dp)) {
-        Text("Orders per Day", style = MaterialTheme.typography.headlineMedium)
+        Text("Orders per Day $date", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.size(16.dp))
 
         LazyColumn(modifier = Modifier.weight(1f)) {
@@ -37,7 +41,10 @@ fun OrdersPerDayListScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(order.description ?: "", style = MaterialTheme.typography.bodyLarge)
-                        Text(order.deliveryDateTime.toString(), style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            order.deliveryDateTime.toString(),
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
                 }
             }
