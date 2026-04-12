@@ -31,7 +31,9 @@ fun NavigationWrapper() {
 
                 OrderCalendarScreen(
                     viewModel = viewModel,
-                    onOpenList = { backStack.goTo(Routes.OrdersPerDayList) }
+                    onOpenList = { date ->
+                        backStack.goTo(Routes.OrdersPerDayList(date))
+                    }
                 )
             }
 
