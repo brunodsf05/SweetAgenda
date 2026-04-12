@@ -1,5 +1,6 @@
 package dev.brunodsf05.sweetagenda.data.repository
 
+import dev.brunodsf05.sweetagenda.data.model.DayOrderSummary
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import kotlinx.coroutines.flow.Flow
@@ -57,6 +58,24 @@ class OrderRepositoryImpl : OrderRepository {
         orders.map { list ->
             list.filter {
                 it.deliveryDateTime.toLocalDate() == date
+            }
+        }
+
+    override suspend fun getDayOrderSummaries(
+        startDate: LocalDate,
+        endDate: LocalDate
+    ): Flow<Map<LocalDate, DayOrderSummary>> =
+        orders.map { list ->
+            val ordersByDate = list.groupBy { it.deliveryDateTime.toLocalDate() }
+
+            buildMap {
+                var current = startDate
+                while (!current.isAfter(endDate)) {
+                    val ordersForDay = ordersByDate[current] ?: emptyList()
+                    val statusMap = ordersForDay.groupBy { it.status }.mapValues { it.value.size }
+                    put(current, DayOrderSummary(statusMap))
+                    current = current.plusDays(1)
+                }
             }
         }
 
