@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import java.time.LocalDate
 import java.time.LocalDateTime
 
 class OrderRepositoryImpl : OrderRepository {
@@ -42,6 +43,13 @@ class OrderRepositoryImpl : OrderRepository {
     )
 
     override fun getOrders(): Flow<List<Order>> = orders
+
+    override fun getOrdersInDate(date: LocalDate): Flow<List<Order>> =
+        orders.map { list ->
+            list.filter {
+                it.deliveryDateTime.toLocalDate() == date
+            }
+        }
 
     override fun getOrderById(id: Long): Flow<Order?> =
         orders.map { list -> list.find { it.id == id } }

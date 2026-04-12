@@ -39,10 +39,14 @@ fun NavigationWrapper() {
 
             entry<Routes.OrdersPerDayList> { key ->
                 val viewModel: OrdersPerDayListViewModel =
-                    viewModel { OrdersPerDayListViewModel(repository) }
+                    viewModel(key = key.date.toString()) {
+                        OrdersPerDayListViewModel(
+                            repository,
+                            key.date
+                        )
+                    }
 
                 OrdersPerDayListScreen(
-                    date = key.date,
                     viewModel = viewModel,
                     onOpenOrder = { id -> backStack.goTo(Routes.OrderEditor(id)) },
                     onBack = { backStack.goBack() })
@@ -50,7 +54,7 @@ fun NavigationWrapper() {
 
             entry<Routes.OrderEditor> { key ->
                 val viewModel: OrderEditorViewModel =
-                    viewModel { OrderEditorViewModel(repository) }
+                    viewModel(key = key.id.toString()) { OrderEditorViewModel(repository) }
 
                 OrderEditorScreen(
                     orderId = key.id,

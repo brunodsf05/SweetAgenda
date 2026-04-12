@@ -7,11 +7,12 @@ import dev.brunodsf05.sweetagenda.data.repository.OrderRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import java.time.LocalDate
 
-class OrdersPerDayListViewModel(repository: OrderRepository) : ViewModel() {
-    val orders: StateFlow<List<Order>> = repository.getOrders().stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
+class OrdersPerDayListViewModel(repository: OrderRepository, val date: LocalDate) : ViewModel() {
+    val orders: StateFlow<List<Order>> = repository.getOrdersInDate(date).stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList()
+    )
 }
