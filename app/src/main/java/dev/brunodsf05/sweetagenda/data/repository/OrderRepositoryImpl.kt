@@ -33,7 +33,7 @@ class OrderRepositoryImpl : OrderRepository {
             Order(
                 3,
                 "Daniel",
-                LocalDateTime.now().plusHours(2),
+                LocalDateTime.now().plusDays(1),
                 "Street 789",
                 3000L,
                 OrderStatus.NOT_STARTED,
