@@ -9,9 +9,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDialog
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -27,19 +32,23 @@ import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrderEditorScreen(
     orderId: Long, viewModel: OrderEditorViewModel, onBack: () -> Unit
 ) {
     val order by viewModel.order.collectAsState()
-    val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
     var clientName by remember { mutableStateOf("") }
-    var deliveryDateTime by remember { mutableStateOf(LocalDateTime.now().format(formatter)) }
+    val deliveryDateTime = rememberTimePickerState(is24Hour = true)
     var deliveryAddress by remember { mutableStateOf("") }
     var price by remember { mutableStateOf("") }
     var status by remember { mutableStateOf(OrderStatus.NOT_STARTED) }
     var description by remember { mutableStateOf("") }
+
+    var deliveryDateTimeShowDialog by remember { mutableStateOf(false) }
+    var deliveryDateTimeVisual by remember { mutableStateOf("") }
 
     LaunchedEffect(orderId) {
         viewModel.loadOrder(orderId)
@@ -48,11 +57,13 @@ fun OrderEditorScreen(
     LaunchedEffect(order) {
         order?.let {
             clientName = it.deliveryClientName
-            deliveryDateTime = it.deliveryDateTime.format(formatter)
+            deliveryDateTimeVisual = it.deliveryDateTime.format(formatter)
             deliveryAddress = it.deliveryAddress ?: ""
             price = it.price.toString()
             status = it.status
             description = it.description ?: ""
+            deliveryDateTime.hour = it.deliveryDateTime.hour
+            deliveryDateTime.minute = it.deliveryDateTime.minute
         }
     }
 
@@ -74,11 +85,42 @@ fun OrderEditorScreen(
         Spacer(modifier = Modifier.size(8.dp))
 
         OutlinedTextField(
-            value = deliveryDateTime,
-            onValueChange = { deliveryDateTime = it },
-            label = { Text("Date (YYYY-MM-DDTHH:MM:SS)") },
-            modifier = Modifier.fillMaxWidth()
+            value = deliveryDateTimeVisual,
+            onValueChange = {},
+            label = { Text("Date") },
+            modifier = Modifier.fillMaxWidth(),
+            readOnly = true,
+            enabled = true,
+            trailingIcon = {
+                TextButton(onClick = { deliveryDateTimeShowDialog = true }) {
+                    Text("Pick")
+                }
+            }
         )
+
+        if (deliveryDateTimeShowDialog) {
+            TimePickerDialog(
+                onDismissRequest = { deliveryDateTimeShowDialog = false },
+                confirmButton = {
+                    Button(onClick = {
+                        order?.let {
+                            deliveryDateTimeVisual = it.deliveryDateTime
+                                .withHour(deliveryDateTime.hour)
+                                .withMinute(deliveryDateTime.minute)
+                                .format(formatter)
+                        }
+                        deliveryDateTimeShowDialog = false
+                    }) {
+                        Text("OK")
+                    }
+                },
+                title = {
+                    Text("Pick hour")
+                },
+            ) {
+                TimePicker(state = deliveryDateTime)
+            }
+        }
 
         Spacer(modifier = Modifier.size(8.dp))
 
@@ -112,10 +154,15 @@ fun OrderEditorScreen(
 
         Button(
             onClick = {
+                val newDeliveryDateTime = (order?.deliveryDateTime ?: LocalDateTime.now())
+                    .withHour(deliveryDateTime.hour)
+                    .withMinute(deliveryDateTime.minute)
+                    .withSecond(0)
+
                 val updatedOrder = Order(
                     id = orderId,
                     deliveryClientName = clientName,
-                    deliveryDateTime = LocalDateTime.parse(deliveryDateTime, formatter),
+                    deliveryDateTime = newDeliveryDateTime,
                     deliveryAddress = deliveryAddress.ifBlank { null },
                     price = price.toLongOrNull() ?: 0L,
                     status = status,
