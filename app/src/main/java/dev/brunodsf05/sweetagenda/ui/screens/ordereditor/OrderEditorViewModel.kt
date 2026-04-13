@@ -8,7 +8,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class OrderEditorViewModel(private val repository: OrderRepository, private val orderId: Long) : ViewModel() {
+class OrderEditorViewModel(private val repository: OrderRepository, private val orderId: Long) :
+    ViewModel() {
     private val _order = MutableStateFlow(Order.createEmpty())
     val order = _order.asStateFlow()
 

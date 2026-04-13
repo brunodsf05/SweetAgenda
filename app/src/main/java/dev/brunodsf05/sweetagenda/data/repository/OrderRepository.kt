@@ -7,6 +7,7 @@ import java.time.LocalDate
 
 interface OrderRepository {
     fun getOrders(): Flow<List<Order>>
+
     fun getOrdersInDate(date: LocalDate): Flow<List<Order>>
 
     /**
@@ -23,6 +24,8 @@ interface OrderRepository {
     }
 
     fun getOrderById(id: Long): Flow<Order?>
+
     suspend fun saveOrder(order: Order)
+
     suspend fun deleteOrder(id: Long)
 }
