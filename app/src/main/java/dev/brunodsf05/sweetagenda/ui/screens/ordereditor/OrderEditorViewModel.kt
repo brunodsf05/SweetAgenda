@@ -10,13 +10,22 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class OrderEditorViewModel(private val repository: OrderRepository) : ViewModel() {
-    private val _order = MutableStateFlow<Order?>(null)
-    val order: StateFlow<Order?> = _order.asStateFlow()
+    private val _order = MutableStateFlow(Order.createEmpty())
+    val order: StateFlow<Order> = _order.asStateFlow()
 
+    /**
+     * Loads the order with the given ID from the repository.
+     *
+     * @param id The ID of the order to load. If zero, a new empty order will be created.
+     */
     fun loadOrder(id: Long) {
         viewModelScope.launch {
-            repository.getOrderById(id).collect {
-                _order.value = it
+            if (id == 0L) {
+                _order.value = Order.createEmpty()
+            } else {
+                repository.getOrderById(id).collect {
+                    _order.value = it ?: Order.createEmpty()
+                }
             }
         }
     }

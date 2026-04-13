@@ -10,4 +10,16 @@ data class Order(
     val price: Long,
     val status: OrderStatus,
     val description: String?
-)
+) {
+    companion object {
+        fun createEmpty() = Order(
+            id = 0,
+            deliveryClientName = "",
+            deliveryDateTime = LocalDateTime.now(),
+            deliveryAddress = null,
+            price = 0,
+            status = OrderStatus.NOT_STARTED,
+            description = null
+        )
+    }
+}

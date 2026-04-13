@@ -29,7 +29,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
-import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,7 +54,7 @@ fun OrderEditorScreen(
     }
 
     LaunchedEffect(order) {
-        order?.let {
+        order.let {
             clientName = it.deliveryClientName
             deliveryDateTimeVisual = it.deliveryDateTime.format(formatter)
             deliveryAddress = it.deliveryAddress ?: ""
@@ -103,7 +102,7 @@ fun OrderEditorScreen(
                 onDismissRequest = { deliveryDateTimeShowDialog = false },
                 confirmButton = {
                     Button(onClick = {
-                        order?.let {
+                        order.let {
                             deliveryDateTimeVisual = it.deliveryDateTime
                                 .withHour(deliveryDateTime.hour)
                                 .withMinute(deliveryDateTime.minute)
@@ -154,7 +153,7 @@ fun OrderEditorScreen(
 
         Button(
             onClick = {
-                val newDeliveryDateTime = (order?.deliveryDateTime ?: LocalDateTime.now())
+                val newDeliveryDateTime = (order.deliveryDateTime)
                     .withHour(deliveryDateTime.hour)
                     .withMinute(deliveryDateTime.minute)
                     .withSecond(0)
