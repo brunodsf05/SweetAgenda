@@ -54,10 +54,14 @@ fun NavigationWrapper() {
 
             entry<Routes.OrderEditor> { key ->
                 val viewModel: OrderEditorViewModel =
-                    viewModel(key = key.id.toString()) { OrderEditorViewModel(repository) }
+                    viewModel(key = key.id.toString()) {
+                        OrderEditorViewModel(
+                            repository,
+                            key.id
+                        )
+                    }
 
                 OrderEditorScreen(
-                    orderId = key.id,
                     viewModel = viewModel,
                     onBack = { backStack.goBack() }
                 )

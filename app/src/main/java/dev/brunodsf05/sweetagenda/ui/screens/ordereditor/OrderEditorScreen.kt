@@ -34,7 +34,7 @@ import java.time.format.DateTimeFormatter
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrderEditorScreen(
-    orderId: Long, viewModel: OrderEditorViewModel, onBack: () -> Unit
+    viewModel: OrderEditorViewModel, onBack: () -> Unit
 ) {
     val order by viewModel.order.collectAsState()
     val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
@@ -48,10 +48,6 @@ fun OrderEditorScreen(
 
     var deliveryDateTimeShowDialog by remember { mutableStateOf(false) }
     var deliveryDateTimeVisual by remember { mutableStateOf("") }
-
-    LaunchedEffect(orderId) {
-        viewModel.loadOrder(orderId)
-    }
 
     LaunchedEffect(order) {
         order.let {
@@ -71,7 +67,7 @@ fun OrderEditorScreen(
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        Text("Edit Order $orderId", style = MaterialTheme.typography.headlineMedium)
+        Text("Edit Order ${order.id}", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.size(16.dp))
 
         OutlinedTextField(
@@ -159,7 +155,7 @@ fun OrderEditorScreen(
                     .withSecond(0)
 
                 val updatedOrder = Order(
-                    id = orderId,
+                    id = order.id,
                     deliveryClientName = clientName,
                     deliveryDateTime = newDeliveryDateTime,
                     deliveryAddress = deliveryAddress.ifBlank { null },
