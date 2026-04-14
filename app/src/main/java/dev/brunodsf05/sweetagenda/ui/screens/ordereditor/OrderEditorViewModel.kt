@@ -7,8 +7,13 @@ import dev.brunodsf05.sweetagenda.data.repository.OrderRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDateTime
 
-class OrderEditorViewModel(private val repository: OrderRepository, orderId: Long):
+class OrderEditorViewModel(
+    private val repository: OrderRepository,
+    orderId: Long,
+    private val deliveryDateTime: LocalDateTime
+) :
     ViewModel() {
     private val _order = MutableStateFlow(Order.createEmpty())
     val order = _order.asStateFlow()
@@ -25,7 +30,7 @@ class OrderEditorViewModel(private val repository: OrderRepository, orderId: Lon
     fun loadOrder(id: Long) {
         viewModelScope.launch {
             if (id == 0L) {
-                _order.value = Order.createEmpty()
+                _order.value = Order.createEmpty(deliveryDateTime)
             } else {
                 repository.getOrderById(id).collect {
                     _order.value = it ?: Order.createEmpty()

@@ -16,7 +16,7 @@ sealed class Routes : NavKey {
     data class OrdersPerDayList(val date: LocalDate) : Routes()
 
     @Serializable
-    data class OrderEditor(val id: Long) : Routes()
+    data class OrderEditor(val id: Long, val date: LocalDate) : Routes()
 
     @Serializable
     data object Error : Routes()
