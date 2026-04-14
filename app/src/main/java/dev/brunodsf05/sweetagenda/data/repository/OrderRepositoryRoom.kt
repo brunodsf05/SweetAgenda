@@ -47,7 +47,15 @@ class OrderRepositoryRoom(
         orderDao.insertOrder(order)
     }
 
+    override suspend fun saveOrders(orders: List<Order>) {
+        orderDao.insertOrders(orders)
+    }
+
     override suspend fun deleteOrder(id: Long) {
         orderDao.deleteOrder(id)
+    }
+
+    override suspend fun deleteAllOrders() {
+        orderDao.deleteAllOrders()
     }
 }

@@ -27,5 +27,9 @@ interface OrderRepository {
 
     suspend fun saveOrder(order: Order)
 
+    suspend fun saveOrders(orders: List<Order>)
+
     suspend fun deleteOrder(id: Long)
+
+    suspend fun deleteAllOrders()
 }

@@ -15,6 +15,8 @@ import dev.brunodsf05.sweetagenda.ui.screens.ordereditor.OrderEditorScreen
 import dev.brunodsf05.sweetagenda.ui.screens.ordereditor.OrderEditorViewModel
 import dev.brunodsf05.sweetagenda.ui.screens.ordersperdaylist.OrdersPerDayListScreen
 import dev.brunodsf05.sweetagenda.ui.screens.ordersperdaylist.OrdersPerDayListViewModel
+import dev.brunodsf05.sweetagenda.ui.screens.settings.SettingsScreen
+import dev.brunodsf05.sweetagenda.ui.screens.settings.SettingsViewModel
 
 @Composable
 fun NavigationWrapper() {
@@ -33,8 +35,16 @@ fun NavigationWrapper() {
                     viewModel = viewModel,
                     onOpenList = { date ->
                         backStack.goTo(Routes.OrdersPerDayList(date))
+                    },
+                    onOpenSettings = {
+                        backStack.goTo(Routes.Settings)
                     }
                 )
+            }
+
+            entry<Routes.Settings> {
+                val viewModel: SettingsViewModel = viewModel { SettingsViewModel(repository) }
+                SettingsScreen(viewModel = viewModel, onBack = { backStack.goBack() })
             }
 
             entry<Routes.OrdersPerDayList> { key ->

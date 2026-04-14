@@ -22,6 +22,12 @@ interface OrderDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOrder(order: Order)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertOrders(orders: List<Order>)
+
     @Query("DELETE FROM orders WHERE id = :id")
     suspend fun deleteOrder(id: Long)
+
+    @Query("DELETE FROM orders")
+    suspend fun deleteAllOrders()
 }

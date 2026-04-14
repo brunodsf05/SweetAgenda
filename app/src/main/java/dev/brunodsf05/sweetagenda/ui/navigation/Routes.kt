@@ -10,6 +10,9 @@ import java.time.LocalDate
 
 sealed class Routes : NavKey {
     @Serializable
+    data object Settings : Routes()
+
+    @Serializable
     data object OrderCalendar : Routes()
 
     @Serializable

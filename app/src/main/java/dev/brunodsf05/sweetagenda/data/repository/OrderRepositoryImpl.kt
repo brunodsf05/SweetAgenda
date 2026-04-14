@@ -94,7 +94,15 @@ class OrderRepositoryImpl : OrderRepository {
         }
     }
 
+    override suspend fun saveOrders(orders: List<Order>) {
+        this.orders.update { it + orders }
+    }
+
     override suspend fun deleteOrder(id: Long) {
         orders.update { list -> list.filterNot { it.id == id } }
+    }
+
+    override suspend fun deleteAllOrders() {
+        orders.update { emptyList() }
     }
 }

@@ -5,8 +5,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -20,10 +28,12 @@ import dev.brunodsf05.sweetagenda.data.model.DayOrderSummary
 import java.time.LocalDate
 import java.time.YearMonth
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrderCalendarScreen(
     viewModel: OrderCalendarViewModel,
-    onOpenList: (LocalDate) -> Unit
+    onOpenList: (LocalDate) -> Unit,
+    onOpenSettings: () -> Unit
 ) {
     val dayOrderSummaries by viewModel.dayOrderSummaries.collectAsState()
     val currentMonth = remember { YearMonth.now() }
@@ -36,13 +46,24 @@ fun OrderCalendarScreen(
         firstVisibleMonth = currentMonth,
     )
 
-    Column {
-        Text("Routes.OrderCalendar")
-
-        HorizontalCalendar(
-            state = state,
-            dayContent = { Day(it, dayOrderSummaries[it.date], onOpenList) }
-        )
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Sweet Agenda") },
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Default.Settings, contentDescription = "Configuration")
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(modifier = Modifier.padding(padding)) {
+            HorizontalCalendar(
+                state = state,
+                dayContent = { Day(it, dayOrderSummaries[it.date], onOpenList) }
+            )
+        }
     }
 }
 

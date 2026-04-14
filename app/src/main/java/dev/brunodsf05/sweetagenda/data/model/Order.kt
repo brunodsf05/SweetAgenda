@@ -1,9 +1,15 @@
+@file:UseSerializers(LocalDateTimeSerializer::class)
+
 package dev.brunodsf05.sweetagenda.data.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import dev.brunodsf05.sweetagenda.core.serialization.LocalDateTimeSerializer
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
 import java.time.LocalDateTime
 
+@Serializable
 @Entity(tableName = "orders")
 data class Order(
     @PrimaryKey(autoGenerate = true)
