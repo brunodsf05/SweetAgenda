@@ -84,11 +84,12 @@ class OrderRepositoryImpl : OrderRepository {
 
     override suspend fun saveOrder(order: Order) {
         orders.update { list ->
-            val index = list.indexOfFirst { it.id == order.id }
+            val index = list.indexOfFirst { it.id == order.id && it.id != 0L }
             if (index != -1) {
                 list.toMutableList().apply { set(index, order) }
             } else {
-                list + order
+                val newId = (list.maxOfOrNull { it.id } ?: 0) + 1
+                list + order.copy(id = newId)
             }
         }
     }

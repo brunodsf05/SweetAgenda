@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     // EXTERNAL
+    id("com.google.devtools.ksp")
     alias(libs.plugins.jetbrains.kotlin.serialization)
 }
 
@@ -62,4 +63,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.kizitonwose.calendar.compose)
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
 }

@@ -1,8 +1,12 @@
 package dev.brunodsf05.sweetagenda.data.model
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import java.time.LocalDateTime
 
+@Entity(tableName = "orders")
 data class Order(
+    @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val deliveryClientName: String,
     val deliveryDateTime: LocalDateTime,
