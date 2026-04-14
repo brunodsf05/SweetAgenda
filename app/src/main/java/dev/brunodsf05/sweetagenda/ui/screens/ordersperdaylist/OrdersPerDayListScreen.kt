@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 fun OrdersPerDayListScreen(
     viewModel: OrdersPerDayListViewModel,
     onOpenOrder: (Long) -> Unit,
+    onCreateOrder: () -> Unit,
     onBack: () -> Unit
 ) {
     val orders by viewModel.orders.collectAsState()
@@ -50,6 +51,7 @@ fun OrdersPerDayListScreen(
         }
 
         Spacer(modifier = Modifier.size(16.dp))
+        Button(onClick = onCreateOrder) { Text("+ Create new") }
         Button(onClick = onBack) { Text("← Return") }
     }
 }

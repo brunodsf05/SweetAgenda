@@ -49,6 +49,7 @@ fun NavigationWrapper() {
                 OrdersPerDayListScreen(
                     viewModel = viewModel,
                     onOpenOrder = { id -> backStack.goTo(Routes.OrderEditor(id)) },
+                    onCreateOrder = { backStack.goTo(Routes.OrderEditor(0L)) },
                     onBack = { backStack.goBack() })
             }
 
