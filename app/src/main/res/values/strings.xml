@@ -1,3 +1,20 @@
 <resources>
-    <string name="app_name">SweetAgenda</string>
+    <string name="app_name" translatable="false">SweetAgenda</string>
+
+    <string name="screen_common_action_return">Return</string>
+    <string name="screen_common_action_save">Save</string>
+    <string name="screen_common_action_cancel">Cancel</string>
+
+    <string name="screen_settings_title">Settings</string>
+    <string name="screen_settings_section_data_title">Data</string>
+    <string name="screen_settings_section_data_action_import">Import</string>
+    <string name="screen_settings_section_data_action_export">Export</string>
+    <string name="screen_settings_section_data_action_deleteeverything">Delete everything</string>
+
+    <string name="screen_ordereditor_field_clientname">Client</string>
+    <string name="screen_ordereditor_field_deliverydatetime">Date and time</string>
+    <string name="screen_ordereditor_field_deliveryaddress">Address</string>
+    <string name="screen_ordereditor_field_price">Price</string>
+    <string name="screen_ordereditor_field_description">Description</string>
+    <string name="screen_ordereditor_popup_deliverytime">Delivery time</string>
 </resources>

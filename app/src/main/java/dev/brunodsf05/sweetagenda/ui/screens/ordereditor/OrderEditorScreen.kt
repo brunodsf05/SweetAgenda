@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import java.time.format.DateTimeFormatter
+import dev.brunodsf05.sweetagenda.R
+import androidx.compose.ui.res.stringResource as t
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,13 +69,14 @@ fun OrderEditorScreen(
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
+        // TODO: Replace with title that changes based if it is editing or creating
         Text("Edit Order ${order.id}", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.size(16.dp))
 
         OutlinedTextField(
             value = clientName,
             onValueChange = { clientName = it },
-            label = { Text("Client Name") },
+            label = { Text(t(R.string.screen_ordereditor_field_clientname)) },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -82,13 +85,13 @@ fun OrderEditorScreen(
         OutlinedTextField(
             value = deliveryDateTimeVisual,
             onValueChange = {},
-            label = { Text("Date") },
+            label = { Text(t(R.string.screen_ordereditor_field_deliverydatetime)) },
             modifier = Modifier.fillMaxWidth(),
             readOnly = true,
             enabled = true,
             trailingIcon = {
                 TextButton(onClick = { deliveryDateTimeShowDialog = true }) {
-                    Text("Pick")
+                    Text("Pick") // TODO: Replace with better UI
                 }
             }
         )
@@ -106,11 +109,11 @@ fun OrderEditorScreen(
                         }
                         deliveryDateTimeShowDialog = false
                     }) {
-                        Text("OK")
+                        Text(t(R.string.screen_common_action_cancel))
                     }
                 },
                 title = {
-                    Text("Pick hour")
+                    Text(t(R.string.screen_ordereditor_popup_deliverytime))
                 },
             ) {
                 TimePicker(state = deliveryDateTime)
@@ -122,7 +125,7 @@ fun OrderEditorScreen(
         OutlinedTextField(
             value = deliveryAddress,
             onValueChange = { deliveryAddress = it },
-            label = { Text("Delivery Address") },
+            label = { Text(t(R.string.screen_ordereditor_field_deliveryaddress)) },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -131,7 +134,7 @@ fun OrderEditorScreen(
         OutlinedTextField(
             value = price,
             onValueChange = { price = it },
-            label = { Text("Price") },
+            label = { Text(t(R.string.screen_ordereditor_field_price)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
         )
@@ -141,7 +144,7 @@ fun OrderEditorScreen(
         OutlinedTextField(
             value = description,
             onValueChange = { description = it },
-            label = { Text("Description") },
+            label = { Text(t(R.string.screen_ordereditor_field_description)) },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -167,13 +170,13 @@ fun OrderEditorScreen(
                 onBack()
             }, modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Save")
+            Text(t(R.string.screen_common_action_save))
         }
 
         Spacer(modifier = Modifier.size(8.dp))
 
         Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-            Text("← Return")
+            Text(t(R.string.screen_common_action_return))
         }
     }
 }

@@ -24,9 +24,11 @@ import androidx.compose.ui.Modifier
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay
+import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.DayOrderSummary
 import java.time.LocalDate
 import java.time.YearMonth
+import androidx.compose.ui.res.stringResource as t
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,10 +51,10 @@ fun OrderCalendarScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Sweet Agenda") },
+                title = { Text(t(R.string.app_name)) },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = "Configuration")
+                        Icon(Icons.Default.Settings, contentDescription = t(R.string.screen_settings_title))
                     }
                 }
             )

@@ -22,6 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import dev.brunodsf05.sweetagenda.R
+import androidx.compose.ui.res.stringResource as t
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,10 +61,10 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Configuration") },
+                title = { Text(t(R.string.screen_settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "← Return")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = t(R.string.screen_common_action_return))
                     }
                 }
             )
@@ -75,20 +77,20 @@ fun SettingsScreen(
                 .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("Data", style = MaterialTheme.typography.titleMedium)
+            Text(t(R.string.screen_settings_section_data_title), style = MaterialTheme.typography.titleMedium)
 
             Button(
                 onClick = { importLauncher.launch(arrayOf("application/json")) },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Import")
+                Text(t(R.string.screen_settings_section_data_action_import))
             }
 
             Button(
                 onClick = { exportLauncher.launch("backup.json") },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Export")
+                Text(t(R.string.screen_settings_section_data_action_export))
             }
 
             Button(
@@ -96,7 +98,7 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
             ) {
-                Text("Delete everything")
+                Text(t(R.string.screen_settings_section_data_action_deleteeverything))
             }
         }
     }

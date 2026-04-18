@@ -28,6 +28,7 @@ fun OrdersPerDayListScreen(
     val date = viewModel.date
 
     Column(modifier = Modifier.padding(16.dp)) {
+        // TODO: Replace with better title
         Text("Orders per Day $date", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.size(16.dp))
 
@@ -51,7 +52,7 @@ fun OrdersPerDayListScreen(
         }
 
         Spacer(modifier = Modifier.size(16.dp))
-        Button(onClick = onCreateOrder) { Text("+ Create new") }
-        Button(onClick = onBack) { Text("← Return") }
+        Button(onClick = onCreateOrder) { Text("+ Create new") } // TODO: Replace with button icon
+        Button(onClick = onBack) { Text("← Return") } // TODO: Replace with button icon
     }
 }
