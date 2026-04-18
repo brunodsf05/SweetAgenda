@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_settings_section_data_title">Datos</string>
+    <string name="screen_common_action_cancel">Cancelar</string>
+    <string name="screen_settings_title">Configuración</string>
+    <string name="screen_settings_section_data_action_import">Importar</string>
+    <string name="screen_settings_section_data_action_export">Exportar</string>
+    <string name="screen_settings_section_data_action_deleteeverything">Eliminar todo</string>
+    <string name="screen_ordereditor_field_clientname">Cliente</string>
+    <string name="screen_ordereditor_field_deliverydatetime">Fecha y hora</string>
+    <string name="screen_ordereditor_field_deliveryaddress">Dirección</string>
+    <string name="screen_ordereditor_field_price">Precio</string>
+    <string name="screen_common_action_return">Regresar</string>
+    <string name="screen_ordereditor_field_description">Descripción</string>
+    <string name="screen_ordereditor_popup_deliverytime">Hora de entrega</string>
+    <string name="screen_common_action_save">Guardar</string>
+</resources>
