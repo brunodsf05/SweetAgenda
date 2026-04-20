@@ -10,9 +10,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -81,37 +82,37 @@ fun OrderEditorScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = t(R.string.screen_common_action_return))
-                    }
-                },
-                actions = {
-                    IconButton(
-                        onClick = {
-                            val newDeliveryDateTime = (order.deliveryDateTime)
-                                .withHour(deliveryDateTime.hour)
-                                .withMinute(deliveryDateTime.minute)
-                                .withSecond(0)
-
-                            val updatedOrder = Order(
-                                id = order.id,
-                                deliveryClientName = clientName,
-                                deliveryDateTime = newDeliveryDateTime,
-                                deliveryAddress = deliveryAddress.ifBlank { null },
-                                price = price.toLongOrNull() ?: 0L,
-                                status = status,
-                                description = description.ifBlank { null }
-                            )
-                            viewModel.saveOrder(updatedOrder)
-                            onBack()
-                        }
-                    ) {
                         Icon(
-                            imageVector = Icons.Default.Save,
-                            contentDescription = t(R.string.screen_common_action_save)
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = t(R.string.screen_common_action_return)
                         )
                     }
                 }
             )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {
+                    val newDeliveryDateTime = (order.deliveryDateTime)
+                        .withHour(deliveryDateTime.hour)
+                        .withMinute(deliveryDateTime.minute)
+                        .withSecond(0)
+
+                    val updatedOrder = Order(
+                        id = order.id,
+                        deliveryClientName = clientName,
+                        deliveryDateTime = newDeliveryDateTime,
+                        deliveryAddress = deliveryAddress.ifBlank { null },
+                        price = price.toLongOrNull() ?: 0L,
+                        status = status,
+                        description = description.ifBlank { null }
+                    )
+                    viewModel.saveOrder(updatedOrder)
+                    onBack()
+                }
+            ) {
+                Icon(Icons.Rounded.Save, t(R.string.screen_common_action_save))
+            }
         }
     ) { padding ->
         Column(
