@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,6 +24,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay
@@ -54,7 +60,10 @@ fun OrderCalendarScreen(
                 title = { Text(t(R.string.app_name)) },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = t(R.string.screen_settings_title))
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = t(R.string.screen_settings_title)
+                        )
                     }
                 }
             )
@@ -71,21 +80,45 @@ fun OrderCalendarScreen(
 
 @Composable
 fun Day(day: CalendarDay, summary: DayOrderSummary?, onClick: (LocalDate) -> Unit) {
-    val backgroundColor = if (summary != null && summary.countOrders() > 0) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        MaterialTheme.colorScheme.surface
+    val hasOrders = summary != null && summary.countOrders() > 0
+    val needsWork = summary?.statusMap?.any { it.key.needsWork() && it.value > 0 } ?: false
+
+    val backgroundColor = when {
+        needsWork -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f)
+        hasOrders -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+        else -> MaterialTheme.colorScheme.surface
+    }
+
+    val contentColor = when {
+        needsWork -> MaterialTheme.colorScheme.error
+        hasOrders -> MaterialTheme.colorScheme.primary
+        else -> MaterialTheme.colorScheme.onSurface
     }
 
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .aspectRatio(1f)
+            .padding(2.dp)
+            .clip(RoundedCornerShape(8.dp))
             .background(backgroundColor)
             .clickable(onClick = { onClick(day.date) })
     ) {
-        Text(
-            text = day.date.dayOfMonth.toString()
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = day.date.dayOfMonth.toString(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = contentColor,
+                fontWeight = if (hasOrders) FontWeight.Bold else FontWeight.Normal
+            )
+            if (hasOrders) {
+                Box(
+                    modifier = Modifier
+                        .size(4.dp)
+                        .clip(CircleShape)
+                        .background(contentColor)
+                )
+            }
+        }
     }
 }

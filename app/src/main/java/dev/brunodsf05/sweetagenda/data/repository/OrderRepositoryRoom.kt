@@ -19,13 +19,13 @@ class OrderRepositoryRoom(
         return orderDao.getOrdersBetween(startOfDay, endOfDay)
     }
 
-    override suspend fun getDayOrderSummaries(
+    override fun getDayOrderSummaries(
         startDate: LocalDate,
         endDate: LocalDate
     ): Flow<Map<LocalDate, DayOrderSummary>> {
         val startDateTime = startDate.atStartOfDay()
         val endDateTime = endDate.plusDays(1).atStartOfDay()
-        
+
         return orderDao.getOrdersBetween(startDateTime, endDateTime).map { list ->
             val ordersByDate = list.groupBy { it.deliveryDateTime.toLocalDate() }
 

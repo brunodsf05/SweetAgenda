@@ -13,12 +13,18 @@ interface OrderRepository {
     /**
      * @return A map of [LocalDate] to [DayOrderSummary] for the given date range (inclusive).
      */
-    suspend fun getDayOrderSummaries(startDate: LocalDate, endDate: LocalDate): Flow<Map<LocalDate, DayOrderSummary>>
+    fun getDayOrderSummaries(
+        startDate: LocalDate,
+        endDate: LocalDate
+    ): Flow<Map<LocalDate, DayOrderSummary>>
 
     /**
      * @return A map of [LocalDate] to [DayOrderSummary] from [startDate] to [startDate] + [plusDays].
      */
-    suspend fun getDayOrderSummaries(startDate: LocalDate, plusDays: Int): Flow<Map<LocalDate, DayOrderSummary>> {
+    fun getDayOrderSummaries(
+        startDate: LocalDate,
+        plusDays: Int
+    ): Flow<Map<LocalDate, DayOrderSummary>> {
         val endDate = startDate.plusDays(plusDays.toLong())
         return getDayOrderSummaries(startDate, endDate)
     }

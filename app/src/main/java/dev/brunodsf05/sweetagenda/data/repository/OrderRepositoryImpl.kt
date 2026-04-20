@@ -61,7 +61,7 @@ class OrderRepositoryImpl : OrderRepository {
             }
         }
 
-    override suspend fun getDayOrderSummaries(
+    override fun getDayOrderSummaries(
         startDate: LocalDate,
         endDate: LocalDate
     ): Flow<Map<LocalDate, DayOrderSummary>> =
