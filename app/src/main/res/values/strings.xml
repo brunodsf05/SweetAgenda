@@ -4,6 +4,7 @@
     <string name="screen_common_action_return">Return</string>
     <string name="screen_common_action_save">Save</string>
     <string name="screen_common_action_cancel">Cancel</string>
+    <string name="screen_common_action_create">Create</string>
 
     <string name="screen_settings_title">Settings</string>
     <string name="screen_settings_section_data_title">Data</string>

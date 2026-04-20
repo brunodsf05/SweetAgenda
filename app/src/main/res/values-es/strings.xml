@@ -2,6 +2,7 @@
 <resources>
     <string name="screen_settings_section_data_title">Datos</string>
     <string name="screen_common_action_cancel">Cancelar</string>
+    <string name="screen_common_action_create">Crear</string>
     <string name="screen_settings_title">Configuración</string>
     <string name="screen_settings_section_data_action_import">Importar</string>
     <string name="screen_settings_section_data_action_export">Exportar</string>
