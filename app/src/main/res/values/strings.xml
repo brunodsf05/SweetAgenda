@@ -16,6 +16,7 @@
     <string name="screen_ordersperdaylist_delete_message">Are you sure you want to delete this order?</string>
 
     <string name="screen_settings_title">Settings</string>
+    <string name="screen_settings_subtitle">Manage your preferences</string>
     <string name="screen_settings_section_data_title">Data</string>
     <string name="screen_settings_section_data_action_import">Import</string>
     <string name="screen_settings_section_data_action_export">Export</string>

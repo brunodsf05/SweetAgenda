@@ -11,18 +11,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.R
+import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import androidx.compose.ui.res.stringResource as t
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,11 +61,19 @@ fun SettingsScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(t(R.string.screen_settings_title)) },
+            CenterAlignedTopAppBar(
+                title = {
+                    TopBarHeader(
+                        t(R.string.screen_settings_title),
+                        t(R.string.screen_settings_subtitle)
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = t(R.string.screen_common_action_return))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = t(R.string.screen_common_action_return)
+                        )
                     }
                 }
             )
@@ -77,7 +86,10 @@ fun SettingsScreen(
                 .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(t(R.string.screen_settings_section_data_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                t(R.string.screen_settings_section_data_title),
+                style = MaterialTheme.typography.titleMedium
+            )
 
             Button(
                 onClick = { importLauncher.launch(arrayOf("application/json")) },

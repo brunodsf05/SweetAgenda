@@ -15,6 +15,7 @@
     <string name="screen_ordersperdaylist_delete_message">¿Estás seguro de que quieres eliminar este pedido?</string>
 
     <string name="screen_settings_title">Configuración</string>
+    <string name="screen_settings_subtitle">Ajusta tus preferencias</string>
     <string name="screen_settings_section_data_title">Datos</string>
     <string name="screen_settings_section_data_action_import">Importar</string>
     <string name="screen_settings_section_data_action_export">Exportar</string>
