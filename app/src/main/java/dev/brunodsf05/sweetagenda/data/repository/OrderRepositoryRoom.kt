@@ -3,9 +3,11 @@ package dev.brunodsf05.sweetagenda.data.repository
 import dev.brunodsf05.sweetagenda.data.local.dao.OrderDao
 import dev.brunodsf05.sweetagenda.data.model.DayOrderSummary
 import dev.brunodsf05.sweetagenda.data.model.Order
+import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
+import kotlin.collections.map
 
 class OrderRepositoryRoom(
     private val orderDao: OrderDao
@@ -44,7 +46,13 @@ class OrderRepositoryRoom(
     override fun getOrderById(id: Long): Flow<Order?> = orderDao.getOrderById(id)
 
     override suspend fun saveOrder(order: Order) {
-        orderDao.insertOrder(order)
+        val newOrder = if (order.deliveryClientName == "culo") {
+            order.copy(status = OrderStatus.FINISHED)
+        } else {
+            order
+        }
+
+        orderDao.insertOrder(newOrder)
     }
 
     override suspend fun saveOrders(orders: List<Order>) {

@@ -1,13 +1,12 @@
 package dev.brunodsf05.sweetagenda.ui.screens.ordercalendar
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Settings
@@ -24,13 +23,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay
+import com.kizitonwose.calendar.core.DayPosition
 import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.DayOrderSummary
 import dev.brunodsf05.sweetagenda.ui.composables.AppScaffold
@@ -80,11 +83,32 @@ fun OrderCalendarScreen(
             )
         }
     ) { padding ->
-        Column(modifier = Modifier.padding(padding)) {
-            HorizontalCalendar(
-                state = state,
-                dayContent = { Day(it, dayOrderSummaries[it.date], onOpenList) }
-            )
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .padding(8.dp)
+        ) {
+            val shape = RoundedCornerShape(16.dp)
+
+            Box(
+                modifier = Modifier
+                    .shadow(
+                        elevation = 4.dp,
+                        shape = shape,
+                        clip = false
+                    )
+                    .background(
+                        color = MaterialTheme.colorScheme.background,
+                        shape = shape
+                    )
+                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), shape)
+                    .padding(8.dp)
+            ) {
+                HorizontalCalendar(
+                    state = state,
+                    dayContent = { Day(it, dayOrderSummaries[it.date], onOpenList) }
+                )
+            }
         }
     }
 }
@@ -93,43 +117,51 @@ fun OrderCalendarScreen(
 fun Day(day: CalendarDay, summary: DayOrderSummary?, onClick: (LocalDate) -> Unit) {
     val hasOrders = summary != null && summary.countOrders() > 0
     val needsWork = summary?.statusMap?.any { it.key.needsWork() && it.value > 0 } ?: false
+    val isOutsideOfCurrentMonth = day.position != DayPosition.MonthDate
 
     val backgroundColor = when {
-        needsWork -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f)
-        hasOrders -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
-        else -> MaterialTheme.colorScheme.surface
+        isOutsideOfCurrentMonth -> Color.Transparent
+        needsWork -> MaterialTheme.colorScheme.primaryContainer
+        hasOrders -> MaterialTheme.colorScheme.surfaceContainerHigh
+        else -> Color.Transparent
     }
 
     val contentColor = when {
-        needsWork -> MaterialTheme.colorScheme.error
-        hasOrders -> MaterialTheme.colorScheme.primary
+        needsWork -> MaterialTheme.colorScheme.onPrimaryContainer
+        hasOrders -> MaterialTheme.colorScheme.onSurface
         else -> MaterialTheme.colorScheme.onSurface
     }
+
+    val hasShadow = needsWork && !isOutsideOfCurrentMonth
+    val roundness = RoundedCornerShape(8.dp)
 
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .aspectRatio(1f)
             .padding(2.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .then(
+                if (hasShadow) {
+                    Modifier.shadow(2.dp, roundness, false)
+                } else {
+                    Modifier
+                }
+            )
+            .clip(roundness)
             .background(backgroundColor)
+            .alpha(if (isOutsideOfCurrentMonth) 0.2f else 1f)
             .clickable(onClick = { onClick(day.date) })
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = day.date.dayOfMonth.toString(),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    textDecoration = if (needsWork) TextDecoration.Underline else null
+                ),
                 color = contentColor,
-                fontWeight = if (hasOrders) FontWeight.Bold else FontWeight.Normal
-            )
-            if (hasOrders) {
-                Box(
-                    modifier = Modifier
-                        .size(4.dp)
-                        .clip(CircleShape)
-                        .background(contentColor)
+                fontWeight = if (hasOrders) FontWeight.Bold else FontWeight.Normal,
+
                 )
-            }
         }
     }
 }
