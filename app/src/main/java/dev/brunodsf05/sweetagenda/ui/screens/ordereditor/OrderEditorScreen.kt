@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.Button
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
+import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import java.time.format.DateTimeFormatter
 import androidx.compose.ui.res.stringResource as t
 
@@ -75,10 +77,12 @@ fun OrderEditorScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 title = {
-                    // TODO: Replace with title that changes based if it is editing or creating
-                    Text("Edit Order ${order.id}", style = MaterialTheme.typography.headlineMedium)
+                    TopBarHeader(
+                        t(R.string.screen_ordereditor_title),
+                        t(R.string.screen_ordereditor_mode_create_subtitle)
+                    )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

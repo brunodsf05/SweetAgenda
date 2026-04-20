@@ -21,6 +21,9 @@
     <string name="screen_settings_section_data_action_export">Exportar</string>
     <string name="screen_settings_section_data_action_deleteeverything">Eliminar todo</string>
 
+    <string name="screen_ordereditor_title">Pedido</string>
+    <string name="screen_ordereditor_mode_create_subtitle">Crear nuevo</string>
+    <string name="screen_ordereditor_mode_edit_subtitle">Editar actual</string>
     <string name="screen_ordereditor_field_clientname">Cliente</string>
     <string name="screen_ordereditor_field_deliverydatetime">Fecha y hora</string>
     <string name="screen_ordereditor_field_deliveryaddress">Dirección</string>
