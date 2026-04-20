@@ -29,14 +29,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.Order
+import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import java.util.Locale
 import androidx.compose.ui.res.stringResource as t
 
 
@@ -81,14 +80,10 @@ fun OrdersPerDayListScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(t(R.string.screen_ordersperdaylist_title), style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            formattedDate,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                    TopBarHeader(
+                        t(R.string.screen_ordersperdaylist_title),
+                        formattedDate
+                    )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
