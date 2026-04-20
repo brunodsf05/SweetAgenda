@@ -18,11 +18,11 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,11 +32,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
+import dev.brunodsf05.sweetagenda.ui.composables.AppScaffold
 import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import java.time.format.DateTimeFormatter
 import androidx.compose.ui.res.stringResource as t
@@ -73,9 +75,12 @@ fun OrderEditorScreen(
     }
 
 
-    Scaffold(
+    AppScaffold(
         topBar = {
             CenterAlignedTopAppBar(
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = Color.Transparent
+                ),
                 title = {
                     TopBarHeader(
                         t(R.string.screen_ordereditor_title),
