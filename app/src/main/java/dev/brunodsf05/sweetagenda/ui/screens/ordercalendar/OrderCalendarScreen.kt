@@ -11,13 +11,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,6 +32,7 @@ import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay
 import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.DayOrderSummary
+import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import java.time.LocalDate
 import java.time.YearMonth
 import androidx.compose.ui.res.stringResource as t
@@ -56,8 +57,13 @@ fun OrderCalendarScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(t(R.string.app_name)) },
+            CenterAlignedTopAppBar(
+                title = {
+                    TopBarHeader(
+                        t(R.string.app_name),
+                        t(R.string.screen_ordercalendar_title)
+                    )
+                },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
                         Icon(
