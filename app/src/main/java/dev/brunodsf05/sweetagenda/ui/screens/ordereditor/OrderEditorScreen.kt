@@ -32,12 +32,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import dev.brunodsf05.sweetagenda.ui.composables.AppScaffold
+import dev.brunodsf05.sweetagenda.ui.composables.MyDropdown
 import dev.brunodsf05.sweetagenda.ui.composables.MyTextField
 import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import java.time.format.DateTimeFormatter
@@ -192,6 +194,19 @@ fun OrderEditorScreen(
                 label = t(R.string.screen_ordereditor_field_description),
                 minLines = 6,
                 modifier = Modifier.fillMaxWidth()
+            )
+
+            MyDropdown(
+                label = t(R.string.screen_ordereditor_field_status),
+                options = mapOf(
+                    OrderStatus.NOT_STARTED to t(R.string.screen_ordereditor_field_status_option_notstarted),
+                    OrderStatus.IN_PROGRESS to t(R.string.screen_ordereditor_field_status_option_inprogress),
+                    OrderStatus.FINISHED to t(R.string.screen_ordereditor_field_status_option_finished),
+                    OrderStatus.DELIVERED to t(R.string.screen_ordereditor_field_status_option_delivered),
+                    OrderStatus.CANCELED to t(R.string.screen_ordereditor_field_status_option_canceled),
+                ),
+                selected = status,
+                onSelectedChange = { status = it }
             )
         }
     }

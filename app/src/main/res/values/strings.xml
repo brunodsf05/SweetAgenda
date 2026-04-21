@@ -35,5 +35,11 @@
     <string name="screen_ordereditor_field_deliveryaddress">Address</string>
     <string name="screen_ordereditor_field_price">Price</string>
     <string name="screen_ordereditor_field_description">Description</string>
+    <string name="screen_ordereditor_field_status">Status</string>
+    <string name="screen_ordereditor_field_status_option_notstarted">Not started</string>
+    <string name="screen_ordereditor_field_status_option_inprogress">In progress</string>
+    <string name="screen_ordereditor_field_status_option_finished">Done</string>
+    <string name="screen_ordereditor_field_status_option_delivered">Delivered</string>
+    <string name="screen_ordereditor_field_status_option_canceled">Canceled</string>
     <string name="screen_ordereditor_popup_deliverytime">Delivery time</string>
 </resources>
