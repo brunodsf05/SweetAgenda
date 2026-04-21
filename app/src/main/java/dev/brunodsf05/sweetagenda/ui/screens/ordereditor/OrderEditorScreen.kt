@@ -1,12 +1,11 @@
 package dev.brunodsf05.sweetagenda.ui.screens.ordereditor
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -124,6 +123,7 @@ fun OrderEditorScreen(
         }
     ) { padding ->
         Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .padding(padding)
                 .fillMaxWidth()
@@ -138,8 +138,6 @@ fun OrderEditorScreen(
                 label = t(R.string.screen_ordereditor_field_clientname),
                 modifier = Modifier.fillMaxWidth()
             )
-
-            Spacer(modifier = Modifier.size(8.dp))
 
             MyTextField(
                 value = deliveryDateTimeVisual,
@@ -173,16 +171,12 @@ fun OrderEditorScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.size(8.dp))
-
             MyTextField(
                 value = deliveryAddress,
                 onValueChange = { deliveryAddress = it },
                 label = t(R.string.screen_ordereditor_field_deliveryaddress),
                 modifier = Modifier.fillMaxWidth()
             )
-
-            Spacer(modifier = Modifier.size(8.dp))
 
             MyTextField(
                 value = price,
@@ -192,8 +186,6 @@ fun OrderEditorScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.size(8.dp))
-
             MyTextField(
                 value = description,
                 onValueChange = { description = it },
@@ -201,8 +193,6 @@ fun OrderEditorScreen(
                 minLines = 6,
                 modifier = Modifier.fillMaxWidth()
             )
-
-            Spacer(modifier = Modifier.size(72.dp))
         }
     }
 }
