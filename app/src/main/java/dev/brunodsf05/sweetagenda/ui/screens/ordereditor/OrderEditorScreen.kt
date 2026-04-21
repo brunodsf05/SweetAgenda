@@ -2,6 +2,7 @@ package dev.brunodsf05.sweetagenda.ui.screens.ordereditor
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,9 +18,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.TopAppBarDefaults
@@ -126,7 +125,9 @@ fun OrderEditorScreen(
         Column(
             modifier = Modifier
                 .padding(padding)
-                .padding(8.dp)
+                .fillMaxWidth()
+                .fillMaxHeight()
+                .padding(horizontal = 8.dp)
                 .verticalScroll(rememberScrollState())
         ) {
             MyTextField(
