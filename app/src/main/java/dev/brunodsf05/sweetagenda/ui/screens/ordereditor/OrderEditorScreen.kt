@@ -39,6 +39,7 @@ import dev.brunodsf05.sweetagenda.R
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import dev.brunodsf05.sweetagenda.ui.composables.AppScaffold
+import dev.brunodsf05.sweetagenda.ui.composables.MyTextField
 import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import java.time.format.DateTimeFormatter
 import androidx.compose.ui.res.stringResource as t
@@ -125,29 +126,24 @@ fun OrderEditorScreen(
         Column(
             modifier = Modifier
                 .padding(padding)
+                .padding(8.dp)
                 .verticalScroll(rememberScrollState())
         ) {
-            OutlinedTextField(
+            MyTextField(
                 value = clientName,
                 onValueChange = { clientName = it },
-                label = { Text(t(R.string.screen_ordereditor_field_clientname)) },
+                label = t(R.string.screen_ordereditor_field_clientname),
                 modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.size(8.dp))
 
-            OutlinedTextField(
+            MyTextField(
                 value = deliveryDateTimeVisual,
                 onValueChange = {},
-                label = { Text(t(R.string.screen_ordereditor_field_deliverydatetime)) },
+                onClick = { deliveryDateTimeShowDialog = true },
+                label = t(R.string.screen_ordereditor_field_deliverydatetime),
                 modifier = Modifier.fillMaxWidth(),
-                readOnly = true,
-                enabled = true,
-                trailingIcon = {
-                    TextButton(onClick = { deliveryDateTimeShowDialog = true }) {
-                        Text("Pick") // TODO: Replace with better UI
-                    }
-                }
             )
 
             if (deliveryDateTimeShowDialog) {
@@ -176,29 +172,30 @@ fun OrderEditorScreen(
 
             Spacer(modifier = Modifier.size(8.dp))
 
-            OutlinedTextField(
+            MyTextField(
                 value = deliveryAddress,
                 onValueChange = { deliveryAddress = it },
-                label = { Text(t(R.string.screen_ordereditor_field_deliveryaddress)) },
+                label = t(R.string.screen_ordereditor_field_deliveryaddress),
                 modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.size(8.dp))
 
-            OutlinedTextField(
+            MyTextField(
                 value = price,
                 onValueChange = { price = it },
-                label = { Text(t(R.string.screen_ordereditor_field_price)) },
+                label = t(R.string.screen_ordereditor_field_price),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.size(8.dp))
 
-            OutlinedTextField(
+            MyTextField(
                 value = description,
                 onValueChange = { description = it },
-                label = { Text(t(R.string.screen_ordereditor_field_description)) },
+                label = t(R.string.screen_ordereditor_field_description),
+                minLines = 3,
                 modifier = Modifier.fillMaxWidth()
             )
         }
