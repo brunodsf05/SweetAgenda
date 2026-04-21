@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -129,6 +130,7 @@ fun OrderEditorScreen(
                 .fillMaxHeight()
                 .padding(horizontal = 8.dp)
                 .verticalScroll(rememberScrollState())
+                .imePadding()
         ) {
             MyTextField(
                 value = clientName,
@@ -196,9 +198,11 @@ fun OrderEditorScreen(
                 value = description,
                 onValueChange = { description = it },
                 label = t(R.string.screen_ordereditor_field_description),
-                minLines = 3,
+                minLines = 6,
                 modifier = Modifier.fillMaxWidth()
             )
+
+            Spacer(modifier = Modifier.size(72.dp))
         }
     }
 }
