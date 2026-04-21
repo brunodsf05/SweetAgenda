@@ -11,8 +11,8 @@
     <string name="screen_ordercalendar_title">Calendario</string>
 
     <string name="screen_ordersperdaylist_title">Pedidos</string>
-    <string name="screen_ordersperdaylist_delete_title">Eliminar Pedido</string>
-    <string name="screen_ordersperdaylist_delete_message">¿Estás seguro de que quieres eliminar este pedido?</string>
+    <string name="screen_ordersperdaylist_popup_delete_title">Eliminar Pedido</string>
+    <string name="screen_ordersperdaylist_popup_delete_message">¿Estás seguro de que quieres eliminar este pedido?</string>
 
     <string name="screen_settings_title">Configuración</string>
     <string name="screen_settings_subtitle">Ajusta tus preferencias</string>

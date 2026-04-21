@@ -60,8 +60,8 @@ fun OrdersPerDayListScreen(
     if (orderToDelete != null) {
         AlertDialog(
             onDismissRequest = { orderToDelete = null },
-            title = { Text(t(R.string.screen_ordersperdaylist_delete_title)) },
-            text = { Text(t(R.string.screen_ordersperdaylist_delete_message)) },
+            title = { Text(t(R.string.screen_ordersperdaylist_popup_delete_title)) },
+            text = { Text(t(R.string.screen_ordersperdaylist_popup_delete_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     orderToDelete?.let { viewModel.deleteOrder(it.id) }

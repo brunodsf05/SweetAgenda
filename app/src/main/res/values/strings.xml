@@ -12,8 +12,8 @@
     <string name="screen_ordercalendar_title">Calendar</string>
 
     <string name="screen_ordersperdaylist_title">Orders</string>
-    <string name="screen_ordersperdaylist_delete_title">Delete Order</string>
-    <string name="screen_ordersperdaylist_delete_message">Are you sure you want to delete this order?</string>
+    <string name="screen_ordersperdaylist_popup_delete_title">Delete Order</string>
+    <string name="screen_ordersperdaylist_popup_delete_message">Are you sure you want to delete this order?</string>
 
     <string name="screen_settings_title">Settings</string>
     <string name="screen_settings_subtitle">Manage your preferences</string>
