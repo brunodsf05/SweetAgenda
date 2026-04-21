@@ -22,7 +22,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -35,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay
@@ -47,6 +47,7 @@ import dev.brunodsf05.sweetagenda.ui.composables.AppScaffold
 import dev.brunodsf05.sweetagenda.ui.composables.TopBarHeader
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 import androidx.compose.ui.res.stringResource as t
@@ -58,7 +59,8 @@ const val monthLimitRadius = 10
 fun OrderCalendarScreen(
     viewModel: OrderCalendarViewModel, onOpenList: (LocalDate) -> Unit, onOpenSettings: () -> Unit
 ) {
-    val dayOrderSummaries by viewModel.dayOrderSummaries.collectAsState()
+    val dayOrderSummaries by viewModel.dayOrderSummaries.collectAsStateWithLifecycle()
+
     val currentMonth = remember { YearMonth.now() }
     val startMonth = remember { YearMonth.of(currentMonth.year.minus(monthLimitRadius), 1) }
     val endMonth = remember { YearMonth.of(currentMonth.year.plus(monthLimitRadius), 12) }
@@ -73,8 +75,12 @@ fun OrderCalendarScreen(
     AppScaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Color.Transparent
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Unspecified,
+                    navigationIconContentColor = Color.Unspecified,
+                    titleContentColor = Color.Unspecified,
+                    actionIconContentColor = Color.Unspecified
                 ), title = {
                     TopBarHeader(
                         t(R.string.app_name), t(R.string.screen_ordercalendar_title)
@@ -95,26 +101,23 @@ fun OrderCalendarScreen(
                 .padding(8.dp)
                 .fillMaxSize()
         ) {
-            val shape = RoundedCornerShape(16.dp)
+            val shape = remember { RoundedCornerShape(16.dp) }
             Column {
                 Box(modifier = Modifier.weight(1f))
                 Box(
                     modifier = Modifier
-                        .shadow(
-                            elevation = 4.dp, shape = shape, clip = false
-                        )
-                        .background(
-                            color = MaterialTheme.colorScheme.background, shape = shape
-                        )
+                        .shadow(elevation = 4.dp, shape = shape)
+                        .background(color = MaterialTheme.colorScheme.background, shape = shape)
                         .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), shape)
                         .padding(8.dp)
                 ) {
-                    HorizontalCalendar(
-                        state = state,
-                        dayContent = { Day(it, dayOrderSummaries[it.date], onOpenList) },
-                        monthHeader = { MonthHeader(it) },
-                        monthFooter = { MonthFooter(it) }
-                    )
+                    HorizontalCalendar(state = state, dayContent = { day ->
+                        Day(
+                            day = day,
+                            summary = dayOrderSummaries[day.date],
+                            onClick = onOpenList
+                        )
+                    }, monthHeader = { MonthHeader(it) }, monthFooter = { MonthFooter(it) })
                 }
                 Box(modifier = Modifier.weight(1f))
             }
@@ -124,7 +127,7 @@ fun OrderCalendarScreen(
 
 @Composable
 fun MonthHeader(month: CalendarMonth) {
-    val daysOfWeek = month.weekDays.first().map { it.date.dayOfWeek }
+    val daysOfWeek = remember(month) { month.weekDays.first().map { it.date.dayOfWeek } }
 
     Row(modifier = Modifier.fillMaxWidth()) {
         for (dayOfWeek in daysOfWeek) {
@@ -132,6 +135,7 @@ fun MonthHeader(month: CalendarMonth) {
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Center,
                 text = dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                style = MaterialTheme.typography.labelMedium
             )
         }
     }
@@ -139,22 +143,21 @@ fun MonthHeader(month: CalendarMonth) {
 
 @Composable
 fun MonthFooter(month: CalendarMonth) {
-    val monthFormat = remember {
-        java.time.format.DateTimeFormatter.ofPattern(
-            "LLLL", Locale.getDefault()
-        )
-    }
+    val monthFormat = remember { DateTimeFormatter.ofPattern("LLLL", Locale.getDefault()) }
 
     Row(
-        modifier = Modifier.padding(horizontal = 10.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         Text(
             text = month.yearMonth.format(monthFormat).uppercase(),
-            textAlign = TextAlign.Left,
+            style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.weight(1f)
         )
         Text(
             text = "${month.yearMonth.year}",
+            style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Right,
             modifier = Modifier.weight(1f)
         )
@@ -163,9 +166,12 @@ fun MonthFooter(month: CalendarMonth) {
 
 @Composable
 fun Day(day: CalendarDay, summary: DayOrderSummary?, onClick: (LocalDate) -> Unit) {
-    val hasOrders = summary != null && summary.countOrders() > 0
-    val needsWork = summary?.statusMap?.any { it.key.needsWork() && it.value > 0 } ?: false
     val isOutsideOfCurrentMonth = day.position != DayPosition.MonthDate
+
+    val hasOrders = remember(summary) { summary != null && summary.countOrders() > 0 }
+    val needsWork = remember(summary) {
+        summary?.statusMap?.any { it.key.needsWork() && it.value > 0 } ?: false
+    }
 
     val backgroundColor = when {
         isOutsideOfCurrentMonth -> Color.Transparent
@@ -176,39 +182,34 @@ fun Day(day: CalendarDay, summary: DayOrderSummary?, onClick: (LocalDate) -> Uni
 
     val contentColor = when {
         needsWork -> MaterialTheme.colorScheme.onPrimaryContainer
-        hasOrders -> MaterialTheme.colorScheme.onSurface
         else -> MaterialTheme.colorScheme.onSurface
     }
 
-    val hasShadow = needsWork && !isOutsideOfCurrentMonth
-    val roundness = RoundedCornerShape(8.dp)
+    val roundness = remember { RoundedCornerShape(8.dp) }
+    val date = day.date
 
     Box(
         contentAlignment = Alignment.Center, modifier = Modifier
             .aspectRatio(1f)
             .padding(2.dp)
             .then(
-                if (hasShadow) {
-                    Modifier.shadow(2.dp, roundness, false)
-                } else {
-                    Modifier
-                }
+                if (needsWork && !isOutsideOfCurrentMonth) {
+                    Modifier.shadow(2.dp, roundness)
+                } else Modifier
             )
             .clip(roundness)
             .background(backgroundColor)
-            .alpha(if (isOutsideOfCurrentMonth) 0.2f else 1f)
-            .clickable(onClick = { onClick(day.date) })
+            .alpha(if (isOutsideOfCurrentMonth) 0.3f else 1f)
+            .clickable(
+                enabled = !isOutsideOfCurrentMonth, onClick = { onClick(date) })
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = day.date.dayOfMonth.toString(),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    textDecoration = if (needsWork) TextDecoration.Underline else null
-                ),
-                color = contentColor,
-                fontWeight = if (hasOrders) FontWeight.Bold else FontWeight.Normal,
-
-                )
-        }
+        Text(
+            text = date.dayOfMonth.toString(),
+            style = MaterialTheme.typography.bodyMedium.copy(
+                textDecoration = if (needsWork) TextDecoration.Underline else null
+            ),
+            color = contentColor,
+            fontWeight = if (hasOrders) FontWeight.Bold else FontWeight.Normal
+        )
     }
 }
