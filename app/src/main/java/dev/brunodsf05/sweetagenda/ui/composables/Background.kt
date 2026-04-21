@@ -13,12 +13,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.brunodsf05.sweetagenda.ui.theme.SweetAgendaTheme
 
 @Composable
-fun Background(content: @Composable () -> Unit) {
-    val isDark = isSystemInDarkTheme()
+fun Background(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val gradientBrush = Brush.verticalGradient(
         colors = listOf(
             MaterialTheme.colorScheme.primaryContainer,
-            if (isDark) Color.Black else Color.White
+            if (darkTheme) Color.Black else Color.White
         )
     )
     Box(

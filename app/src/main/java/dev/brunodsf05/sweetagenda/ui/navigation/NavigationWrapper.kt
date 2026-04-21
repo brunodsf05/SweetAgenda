@@ -22,6 +22,7 @@ import dev.brunodsf05.sweetagenda.ui.screens.settings.SettingsViewModel
 fun NavigationWrapper() {
     val backStack = rememberNavBackStack(Routes.OrderCalendar)
     val repository = AppContainer.orderRepository
+    val themeRepository = AppContainer.themeRepository
 
     NavDisplay(
         backStack = backStack,
@@ -43,7 +44,8 @@ fun NavigationWrapper() {
             }
 
             entry<Routes.Settings> {
-                val viewModel: SettingsViewModel = viewModel { SettingsViewModel(repository) }
+                val viewModel: SettingsViewModel =
+                    viewModel { SettingsViewModel(repository, themeRepository) }
                 SettingsScreen(viewModel = viewModel, onBack = { backStack.goBack() })
             }
 

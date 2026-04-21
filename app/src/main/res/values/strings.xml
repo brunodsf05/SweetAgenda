@@ -21,6 +21,11 @@
     <string name="screen_settings_section_data_action_import">Import</string>
     <string name="screen_settings_section_data_action_export">Export</string>
     <string name="screen_settings_section_data_action_deleteeverything">Delete everything</string>
+    <string name="screen_settings_section_style_title">Style</string>
+    <string name="screen_settings_section_style_action_setpolarity_title">Theme</string>
+    <string name="screen_settings_section_style_action_setpolarity_auto">Use device theme</string>
+    <string name="screen_settings_section_style_action_setpolarity_light">Force light theme</string>
+    <string name="screen_settings_section_style_action_setpolarity_dark">Force dark theme</string>
 
     <string name="screen_ordereditor_title">Order</string>
     <string name="screen_ordereditor_mode_create_subtitle">Create new</string>

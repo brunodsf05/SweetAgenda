@@ -20,6 +20,11 @@
     <string name="screen_settings_section_data_action_import">Importar</string>
     <string name="screen_settings_section_data_action_export">Exportar</string>
     <string name="screen_settings_section_data_action_deleteeverything">Eliminar todo</string>
+    <string name="screen_settings_section_style_title">Estilo</string>
+    <string name="screen_settings_section_style_action_setpolarity_title">Tema</string>
+    <string name="screen_settings_section_style_action_setpolarity_auto">Usar tema del dispositivo</string>
+    <string name="screen_settings_section_style_action_setpolarity_ligth">Frozar tema claro</string>
+    <string name="screen_settings_section_style_action_setpolarity_dark">Frozar tema oscuro</string>
 
     <string name="screen_ordereditor_title">Pedido</string>
     <string name="screen_ordereditor_mode_create_subtitle">Crear nuevo</string>

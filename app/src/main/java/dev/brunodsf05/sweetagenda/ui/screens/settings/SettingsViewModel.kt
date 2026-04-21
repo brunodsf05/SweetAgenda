@@ -4,12 +4,33 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.repository.OrderRepository
+import dev.brunodsf05.sweetagenda.data.repository.ThemePolarity
+import dev.brunodsf05.sweetagenda.data.repository.ThemeRepository
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-class SettingsViewModel(private val repository: OrderRepository) : ViewModel() {
+class SettingsViewModel(
+    private val repository: OrderRepository,
+    private val themeRepository: ThemeRepository
+) : ViewModel() {
+
+    val themePolarity: StateFlow<ThemePolarity> = themeRepository.themePolarity
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = ThemePolarity.AUTO
+        )
+
+    fun setThemePolarity(polarity: ThemePolarity) {
+        viewModelScope.launch {
+            themeRepository.setThemePolarity(polarity)
+        }
+    }
 
     private val json = Json {
         ignoreUnknownKeys = true

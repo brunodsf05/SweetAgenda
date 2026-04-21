@@ -67,5 +67,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kizitonwose.calendar.compose)
     implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.core.splashscreen)
     ksp(libs.androidx.room.compiler)
 }
