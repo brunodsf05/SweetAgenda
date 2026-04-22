@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
@@ -41,6 +43,7 @@ fun MyTextField(
     singleLine: Boolean = false,
     maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
     minLines: Int = 1,
+    error: String? = null,
 ) {
     val fieldStylePadding = 12.dp
     val fieldStyleRoundness = RoundedCornerShape(8.dp)
@@ -51,13 +54,28 @@ fun MyTextField(
     val isClickable = onClick != null
 
     Column(modifier) {
-        Text(
-            text = label,
-            style = fieldStyleText,
-            color = MaterialTheme.colorScheme.outline,
+        Row(
             modifier = Modifier
-                .padding(start = fieldStylePadding)
-        )
+                .padding(horizontal = fieldStylePadding)
+        ) {
+            Text(
+                text = label,
+                style = fieldStyleText,
+                color = MaterialTheme.colorScheme.outline,
+                modifier = Modifier
+                    .padding(start = fieldStylePadding)
+                    .weight(1f)
+            )
+
+            if (error is String) Text(
+                text = error,
+                textAlign = TextAlign.Right,
+                style = fieldStyleText,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier
+                    .padding(end = fieldStylePadding)
+            )
+        }
 
         Box(
             modifier = Modifier
@@ -76,8 +94,7 @@ fun MyTextField(
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.bodyMedium
                 )
-            }
-            else {
+            } else {
                 BasicTextField(
                     value = value,
                     onValueChange = onValueChange,
@@ -150,7 +167,7 @@ private fun Preview() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.padding(8.dp)
         ) {
-            MyTextField("Input", {}, "Label")
+            MyTextField("Input", {}, "Label", error = "Error")
             MyTextField("Clickable", {}, "Label", onClick = {})
         }
     }
