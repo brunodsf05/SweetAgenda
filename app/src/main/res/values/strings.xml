@@ -21,6 +21,8 @@
     <string name="screen_settings_section_data_action_import">Import</string>
     <string name="screen_settings_section_data_action_export">Export</string>
     <string name="screen_settings_section_data_action_deleteeverything">Delete everything</string>
+    <string name="screen_settings_section_data_action_deleteeverything_dialog_title">Delete everything</string>
+    <string name="screen_settings_section_data_action_deleteeverything_dialog_message">Are you sure you want to delete all data? This action cannot be undone.</string>
     <string name="screen_settings_section_style_title">Style</string>
     <string name="screen_settings_section_style_action_setpolarity_title">Theme</string>
     <string name="screen_settings_section_style_action_setpolarity_auto">Use device theme</string>

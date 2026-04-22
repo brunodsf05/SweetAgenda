@@ -20,6 +20,8 @@
     <string name="screen_settings_section_data_action_import">Importar</string>
     <string name="screen_settings_section_data_action_export">Exportar</string>
     <string name="screen_settings_section_data_action_deleteeverything">Eliminar todo</string>
+    <string name="screen_settings_section_data_action_deleteeverything_dialog_title">Eliminar todo</string>
+    <string name="screen_settings_section_data_action_deleteeverything_dialog_message">¿Estás seguro de que quieres eliminar todos los datos? Esta acción no se puede deshacer.</string>
     <string name="screen_settings_section_style_title">Estilo</string>
     <string name="screen_settings_section_style_action_setpolarity_title">Tema</string>
     <string name="screen_settings_section_style_action_setpolarity_auto">Usar tema del dispositivo</string>

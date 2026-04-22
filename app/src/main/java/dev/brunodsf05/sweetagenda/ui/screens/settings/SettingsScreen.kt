@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -25,9 +26,13 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -47,6 +52,7 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val themePolarity by viewModel.themePolarity.collectAsStateWithLifecycle()
+    var showDeleteAllDialog by remember { mutableStateOf(false) }
 
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
@@ -120,11 +126,34 @@ fun SettingsScreen(
             }
 
             Button(
-                onClick = { viewModel.deleteAll() },
+                onClick = { showDeleteAllDialog = true },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
             ) {
                 Text(t(R.string.screen_settings_section_data_action_deleteeverything))
+            }
+
+            if (showDeleteAllDialog) {
+                AlertDialog(
+                    onDismissRequest = { showDeleteAllDialog = false },
+                    title = { Text(t(R.string.screen_settings_section_data_action_deleteeverything_dialog_title)) },
+                    text = { Text(t(R.string.screen_settings_section_data_action_deleteeverything_dialog_message)) },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                viewModel.deleteAll()
+                                showDeleteAllDialog = false
+                            }
+                        ) {
+                            Text(t(R.string.screen_common_action_yes))
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showDeleteAllDialog = false }) {
+                            Text(t(R.string.screen_common_action_no))
+                        }
+                    }
+                )
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.onSurface)
