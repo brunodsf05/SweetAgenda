@@ -1,5 +1,6 @@
 package dev.brunodsf05.sweetagenda.ui.screens.ordercalendar
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Settings
@@ -30,6 +32,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -85,6 +88,20 @@ fun OrderCalendarScreen(
                     TopBarHeader(
                         t(R.string.app_name), t(R.string.screen_ordercalendar_title)
                     )
+                },
+                navigationIcon = {
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .padding(12.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_sweetagenda_app),
+                            contentDescription = t(R.string.app_name),
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
                 }, actions = {
                     IconButton(onClick = onOpenSettings) {
                         Icon(
