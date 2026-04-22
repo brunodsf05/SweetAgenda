@@ -1,6 +1,12 @@
 <resources>
     <string name="app_name" translatable="false">SweetAgenda</string>
 
+    <string name="data_enum_orderstatus_notstarted">Not started</string>
+    <string name="data_enum_orderstatus_inprogress">In progress</string>
+    <string name="data_enum_orderstatus_finished">Done</string>
+    <string name="data_enum_orderstatus_delivered">Delivered</string>
+    <string name="data_enum_orderstatus_canceled">Canceled</string>
+
     <string name="screen_common_action_return">Return</string>
     <string name="screen_common_action_save">Save</string>
     <string name="screen_common_action_cancel">Cancel</string>
@@ -42,10 +48,5 @@
     <string name="screen_ordereditor_field_price_error_hasmorethantwodecimals">Must not have more than two decimals</string>
     <string name="screen_ordereditor_field_description">Description</string>
     <string name="screen_ordereditor_field_status">Status</string>
-    <string name="screen_ordereditor_field_status_option_notstarted">Not started</string>
-    <string name="screen_ordereditor_field_status_option_inprogress">In progress</string>
-    <string name="screen_ordereditor_field_status_option_finished">Done</string>
-    <string name="screen_ordereditor_field_status_option_delivered">Delivered</string>
-    <string name="screen_ordereditor_field_status_option_canceled">Canceled</string>
     <string name="screen_ordereditor_popup_deliverytime">Delivery time</string>
 </resources>

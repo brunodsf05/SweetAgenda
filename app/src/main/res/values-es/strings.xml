@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="data_enum_orderstatus_notstarted">No empezado</string>
+    <string name="data_enum_orderstatus_inprogress">En progreso</string>
+    <string name="data_enum_orderstatus_finished">Terminado</string>
+    <string name="data_enum_orderstatus_delivered">Entregado</string>
+    <string name="data_enum_orderstatus_canceled">Cancelado</string>
+
     <string name="screen_common_action_return">Regresar</string>
     <string name="screen_common_action_save">Guardar</string>
     <string name="screen_common_action_cancel">Cancelar</string>
@@ -41,10 +47,5 @@
     <string name="screen_ordereditor_field_price_error_hasmorethantwodecimals">No puede tener más de dos decimales</string>
     <string name="screen_ordereditor_field_description">Descripción</string>
     <string name="screen_ordereditor_field_status">Estado</string>
-    <string name="screen_ordereditor_field_status_option_notstarted">No empezado</string>
-    <string name="screen_ordereditor_field_status_option_inprogress">En progreso</string>
-    <string name="screen_ordereditor_field_status_option_finished">Terminado</string>
-    <string name="screen_ordereditor_field_status_option_delivered">Entregado</string>
-    <string name="screen_ordereditor_field_status_option_canceled">Cancelado</string>
     <string name="screen_ordereditor_popup_deliverytime">Hora de entrega</string>
 </resources>

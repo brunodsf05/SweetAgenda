@@ -279,11 +279,11 @@ fun OrderEditorScreen(
             MyDropdown(
                 label = t(R.string.screen_ordereditor_field_status),
                 options = mapOf(
-                    OrderStatus.NOT_STARTED to t(R.string.screen_ordereditor_field_status_option_notstarted),
-                    OrderStatus.IN_PROGRESS to t(R.string.screen_ordereditor_field_status_option_inprogress),
-                    OrderStatus.FINISHED to t(R.string.screen_ordereditor_field_status_option_finished),
-                    OrderStatus.DELIVERED to t(R.string.screen_ordereditor_field_status_option_delivered),
-                    OrderStatus.CANCELED to t(R.string.screen_ordereditor_field_status_option_canceled),
+                    OrderStatus.NOT_STARTED to t(R.string.data_enum_orderstatus_notstarted),
+                    OrderStatus.IN_PROGRESS to t(R.string.data_enum_orderstatus_inprogress),
+                    OrderStatus.FINISHED to t(R.string.data_enum_orderstatus_finished),
+                    OrderStatus.DELIVERED to t(R.string.data_enum_orderstatus_delivered),
+                    OrderStatus.CANCELED to t(R.string.data_enum_orderstatus_canceled),
                 ),
                 selected = status,
                 onSelectedChange = { status = it }
