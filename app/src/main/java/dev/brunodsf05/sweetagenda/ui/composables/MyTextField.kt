@@ -62,9 +62,7 @@ fun MyTextField(
                 text = label,
                 style = fieldStyleText,
                 color = MaterialTheme.colorScheme.outline,
-                modifier = Modifier
-                    .padding(start = fieldStylePadding)
-                    .weight(1f)
+                modifier = Modifier.weight(1f)
             )
 
             if (error is String) Text(
@@ -72,8 +70,6 @@ fun MyTextField(
                 textAlign = TextAlign.Right,
                 style = fieldStyleText,
                 color = MaterialTheme.colorScheme.error,
-                modifier = Modifier
-                    .padding(end = fieldStylePadding)
             )
         }
 
