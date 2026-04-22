@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Un contenedor transparente de tamaño estándar para forzar el centrado y escalado correcto -->
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="288dp" android:height="288dp"/>
+            <solid android:color="@android:color/transparent"/>
+        </shape>
+    </item>
+    <!-- Tu icono con un tamaño más contenido para que no se vea "incrementado" -->
+    <item
+        android:width="160dp"
+        android:height="160dp"
+        android:gravity="center"
+        android:drawable="@drawable/ic_sweetagenda_app" />
+</layer-list>
