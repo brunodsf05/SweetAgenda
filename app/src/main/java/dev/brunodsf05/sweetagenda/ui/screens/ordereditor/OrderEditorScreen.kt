@@ -2,6 +2,7 @@ package dev.brunodsf05.sweetagenda.ui.screens.ordereditor
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -14,6 +15,8 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -22,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,10 +58,10 @@ fun OrderEditorScreen(
     viewModel: OrderEditorViewModel, onBack: () -> Unit
 ) {
     val order by viewModel.order.collectAsState()
-    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
     var clientName by remember { mutableStateOf("") }
-    val deliveryDateTime = rememberTimePickerState(is24Hour = true)
+    val deliveryTime = rememberTimePickerState(is24Hour = true)
+    val deliveryDate = rememberDatePickerState()
     var deliveryAddress by remember { mutableStateOf("") }
     var price by remember { mutableLongStateOf(0L) }
     var status by remember { mutableStateOf(OrderStatus.NOT_STARTED) }
@@ -66,19 +70,29 @@ fun OrderEditorScreen(
     var priceFieldText by remember { mutableStateOf("") }
     var priceFieldError: String? by remember { mutableStateOf(null) }
 
-    var deliveryDateTimeShowDialog by remember { mutableStateOf(false) }
-    var deliveryDateTimeVisual by remember { mutableStateOf("") }
+    val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+    val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+    var deliveryDateShowDialog by remember { mutableStateOf(false) }
+    var deliveryTimeShowDialog by remember { mutableStateOf(false) }
+    var deliveryDateVisual by remember { mutableStateOf("") }
+    var deliveryTimeVisual by remember { mutableStateOf("") }
 
     LaunchedEffect(order) {
         order.let {
             clientName = it.deliveryClientName
-            deliveryDateTimeVisual = it.deliveryDateTime.format(formatter)
             deliveryAddress = it.deliveryAddress ?: ""
             price = it.price
             status = it.status
             description = it.description ?: ""
-            deliveryDateTime.hour = it.deliveryDateTime.hour
-            deliveryDateTime.minute = it.deliveryDateTime.minute
+            deliveryTime.hour = it.deliveryDateTime.hour
+            deliveryTime.minute = it.deliveryDateTime.minute
+            deliveryDate.selectedDateMillis = it.deliveryDateTime
+                .atZone(java.time.ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli()
+
+            deliveryDateVisual = it.deliveryDateTime.format(dateFormatter)
+            deliveryTimeVisual = it.deliveryDateTime.format(timeFormatter)
 
             priceFieldText = parsePriceToString(it.price)
             priceFieldError = ""
@@ -111,10 +125,17 @@ fun OrderEditorScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = {
-                    val newDeliveryDateTime = (order.deliveryDateTime)
-                        .withHour(deliveryDateTime.hour)
-                        .withMinute(deliveryDateTime.minute)
-                        .withSecond(0)
+                    val selectedDate = deliveryDate.selectedDateMillis?.let {
+                        java.time.Instant.ofEpochMilli(it)
+                            .atZone(java.time.ZoneOffset.UTC)
+                            .toLocalDate()
+                    } ?: order.deliveryDateTime.toLocalDate()
+
+                    val newDeliveryDateTime = selectedDate.atTime(
+                        deliveryTime.hour,
+                        deliveryTime.minute,
+                        0
+                    )
 
                     val updatedOrder = Order(
                         id = order.id,
@@ -150,26 +171,62 @@ fun OrderEditorScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            MyTextField(
-                value = deliveryDateTimeVisual,
-                onValueChange = {},
-                onClick = { deliveryDateTimeShowDialog = true },
-                label = t(R.string.screen_ordereditor_field_deliverydatetime),
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MyTextField(
+                    value = deliveryDateVisual,
+                    onValueChange = {},
+                    onClick = { deliveryDateShowDialog = true },
+                    label = t(R.string.screen_ordereditor_field_deliverydate),
+                    modifier = Modifier.weight(1f),
+                )
 
-            if (deliveryDateTimeShowDialog) {
+                MyTextField(
+                    value = deliveryTimeVisual,
+                    onValueChange = {},
+                    onClick = { deliveryTimeShowDialog = true },
+                    label = t(R.string.screen_ordereditor_field_deliverytime),
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
+            if (deliveryDateShowDialog) {
+                DatePickerDialog(
+                    onDismissRequest = { deliveryDateShowDialog = false },
+                    confirmButton = {
+                        Button(onClick = {
+                            deliveryDate.selectedDateMillis?.let { millis ->
+                                val localDate = java.time.Instant.ofEpochMilli(millis)
+                                    .atZone(java.time.ZoneOffset.UTC)
+                                    .toLocalDate()
+                                deliveryDateVisual = localDate.format(dateFormatter)
+                            }
+                            deliveryDateShowDialog = false
+                        }) {
+                            Text(t(R.string.screen_common_action_save))
+                        }
+                    },
+                    dismissButton = {
+                        Button(onClick = { deliveryDateShowDialog = false }) {
+                            Text(t(R.string.screen_common_action_cancel))
+                        }
+                    }
+                ) {
+                    DatePicker(state = deliveryDate)
+                }
+            }
+
+            if (deliveryTimeShowDialog) {
                 TimePickerDialog(
-                    onDismissRequest = { deliveryDateTimeShowDialog = false },
+                    onDismissRequest = { deliveryTimeShowDialog = false },
                     confirmButton = {
                         Button(onClick = {
                             order.let {
-                                deliveryDateTimeVisual = it.deliveryDateTime
-                                    .withHour(deliveryDateTime.hour)
-                                    .withMinute(deliveryDateTime.minute)
-                                    .format(formatter)
+                                deliveryTimeVisual = it.deliveryDateTime
+                                    .withHour(deliveryTime.hour)
+                                    .withMinute(deliveryTime.minute)
+                                    .format(timeFormatter)
                             }
-                            deliveryDateTimeShowDialog = false
+                            deliveryTimeShowDialog = false
                         }) {
                             Text(t(R.string.screen_common_action_cancel))
                         }
@@ -178,7 +235,7 @@ fun OrderEditorScreen(
                         Text(t(R.string.screen_ordereditor_popup_deliverytime))
                     },
                 ) {
-                    TimePicker(state = deliveryDateTime)
+                    TimePicker(state = deliveryTime)
                 }
             }
 

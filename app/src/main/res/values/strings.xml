@@ -32,6 +32,8 @@
     <string name="screen_ordereditor_mode_edit_subtitle">Edit current</string>
     <string name="screen_ordereditor_field_clientname">Client</string>
     <string name="screen_ordereditor_field_deliverydatetime">Date and time</string>
+    <string name="screen_ordereditor_field_deliverydate">Date</string>
+    <string name="screen_ordereditor_field_deliverytime">Time</string>
     <string name="screen_ordereditor_field_deliveryaddress">Address</string>
     <string name="screen_ordereditor_field_price">Price</string>
     <string name="screen_ordereditor_field_price_error_nonnumeric">Must be a number</string>
