@@ -34,6 +34,8 @@
     <string name="screen_ordereditor_field_deliverydatetime">Date and time</string>
     <string name="screen_ordereditor_field_deliveryaddress">Address</string>
     <string name="screen_ordereditor_field_price">Price</string>
+    <string name="screen_ordereditor_field_price_error_nonnumeric">Must be a number</string>
+    <string name="screen_ordereditor_field_price_error_hasmorethantwodecimals">Must not have more than two decimals</string>
     <string name="screen_ordereditor_field_description">Description</string>
     <string name="screen_ordereditor_field_status">Status</string>
     <string name="screen_ordereditor_field_status_option_notstarted">Not started</string>

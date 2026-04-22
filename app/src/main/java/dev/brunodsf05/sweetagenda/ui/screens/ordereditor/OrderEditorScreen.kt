@@ -27,15 +27,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.brunodsf05.sweetagenda.R
+import dev.brunodsf05.sweetagenda.core.PriceParsingError
+import dev.brunodsf05.sweetagenda.core.parsePriceFromString
+import dev.brunodsf05.sweetagenda.core.parsePriceToString
 import dev.brunodsf05.sweetagenda.data.model.Order
 import dev.brunodsf05.sweetagenda.data.model.OrderStatus
 import dev.brunodsf05.sweetagenda.ui.composables.AppScaffold
@@ -56,9 +59,12 @@ fun OrderEditorScreen(
     var clientName by remember { mutableStateOf("") }
     val deliveryDateTime = rememberTimePickerState(is24Hour = true)
     var deliveryAddress by remember { mutableStateOf("") }
-    var price by remember { mutableStateOf("") }
+    var price by remember { mutableLongStateOf(0L) }
     var status by remember { mutableStateOf(OrderStatus.NOT_STARTED) }
     var description by remember { mutableStateOf("") }
+
+    var priceFieldText by remember { mutableStateOf("") }
+    var priceFieldError: String? by remember { mutableStateOf(null) }
 
     var deliveryDateTimeShowDialog by remember { mutableStateOf(false) }
     var deliveryDateTimeVisual by remember { mutableStateOf("") }
@@ -68,11 +74,14 @@ fun OrderEditorScreen(
             clientName = it.deliveryClientName
             deliveryDateTimeVisual = it.deliveryDateTime.format(formatter)
             deliveryAddress = it.deliveryAddress ?: ""
-            price = it.price.toString()
+            price = it.price
             status = it.status
             description = it.description ?: ""
             deliveryDateTime.hour = it.deliveryDateTime.hour
             deliveryDateTime.minute = it.deliveryDateTime.minute
+
+            priceFieldText = parsePriceToString(it.price)
+            priceFieldError = ""
         }
     }
 
@@ -112,7 +121,7 @@ fun OrderEditorScreen(
                         deliveryClientName = clientName,
                         deliveryDateTime = newDeliveryDateTime,
                         deliveryAddress = deliveryAddress.ifBlank { null },
-                        price = price.toLongOrNull() ?: 0L,
+                        price = price,
                         status = status,
                         description = description.ifBlank { null }
                     )
@@ -180,10 +189,24 @@ fun OrderEditorScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            val priceErrors = mapOf(
+                PriceParsingError.NON_NUMERIC to t(R.string.screen_ordereditor_field_price_error_nonnumeric),
+                PriceParsingError.HAS_MORE_THAN_TWO_DECIMALS to t(R.string.screen_ordereditor_field_price_error_hasmorethantwodecimals),
+            )
+
             MyTextField(
-                value = price,
-                onValueChange = { price = it },
+                value = priceFieldText,
                 label = t(R.string.screen_ordereditor_field_price),
+                error = priceFieldError,
+                onValueChange = { line ->
+                    priceFieldText = line
+                    parsePriceFromString(line).let { parsedPrice ->
+                        val (cents, error) = parsedPrice
+                        price = cents
+                        priceFieldError = error?.let { priceErrors[it] }
+                    }
+                },
+                maxLines = 1,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )

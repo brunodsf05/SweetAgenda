@@ -33,6 +33,8 @@
     <string name="screen_ordereditor_field_deliverydatetime">Fecha y hora</string>
     <string name="screen_ordereditor_field_deliveryaddress">Dirección</string>
     <string name="screen_ordereditor_field_price">Precio</string>
+    <string name="screen_ordereditor_field_price_error_nonnumeric">Debe ser un número</string>
+    <string name="screen_ordereditor_field_price_error_hasmorethantwodecimals">No puede tener más de dos decimales</string>
     <string name="screen_ordereditor_field_description">Descripción</string>
     <string name="screen_ordereditor_field_status">Estado</string>
     <string name="screen_ordereditor_field_status_option_notstarted">No empezado</string>
