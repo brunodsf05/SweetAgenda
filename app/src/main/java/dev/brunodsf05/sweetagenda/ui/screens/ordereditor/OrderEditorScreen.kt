@@ -1,5 +1,6 @@
 package dev.brunodsf05.sweetagenda.ui.screens.ordereditor
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +13,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Cancel
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.LocalShipping
 import androidx.compose.material.icons.rounded.Save
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DatePicker
@@ -35,6 +41,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
@@ -276,18 +283,40 @@ fun OrderEditorScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            val statusOptions = mapOf(
+                OrderStatus.NOT_STARTED to t(R.string.data_enum_orderstatus_notstarted),
+                OrderStatus.IN_PROGRESS to t(R.string.data_enum_orderstatus_inprogress),
+                OrderStatus.FINISHED to t(R.string.data_enum_orderstatus_finished),
+                OrderStatus.DELIVERED to t(R.string.data_enum_orderstatus_delivered),
+                OrderStatus.CANCELED to t(R.string.data_enum_orderstatus_canceled),
+            )
+
             MyDropdown(
                 label = t(R.string.screen_ordereditor_field_status),
-                options = mapOf(
-                    OrderStatus.NOT_STARTED to t(R.string.data_enum_orderstatus_notstarted),
-                    OrderStatus.IN_PROGRESS to t(R.string.data_enum_orderstatus_inprogress),
-                    OrderStatus.FINISHED to t(R.string.data_enum_orderstatus_finished),
-                    OrderStatus.DELIVERED to t(R.string.data_enum_orderstatus_delivered),
-                    OrderStatus.CANCELED to t(R.string.data_enum_orderstatus_canceled),
-                ),
+                options = statusOptions,
                 selected = status,
                 onSelectedChange = { status = it }
-            )
+            ) { key, onClick ->
+                val icon = when (key) {
+                    OrderStatus.NOT_STARTED -> Icons.Rounded.Schedule
+                    OrderStatus.IN_PROGRESS -> Icons.Rounded.Sync
+                    OrderStatus.FINISHED -> Icons.Rounded.CheckCircle
+                    OrderStatus.DELIVERED -> Icons.Rounded.LocalShipping
+                    OrderStatus.CANCELED -> Icons.Rounded.Cancel
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onClick)
+                        .padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(icon, contentDescription = null)
+                    Text(text = statusOptions[key] ?: "")
+                }
+            }
         }
     }
 }

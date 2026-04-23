@@ -114,7 +114,16 @@ fun <T> MyDropdown(
     options: Map<T, String>,
     selected: T?,
     onSelectedChange: (T) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    itemContent: @Composable (key: T, onClick: () -> Unit) -> Unit = { key, onClick ->
+        Text(
+            text = options[key] ?: "",
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(12.dp)
+        )
+    }
 ) {
     var showDialog by remember { mutableStateOf(false) }
 
@@ -137,17 +146,11 @@ fun <T> MyDropdown(
             },
             text = {
                 Column {
-                    options.forEach { (key, value) ->
-                        Text(
-                            text = value,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    onSelectedChange(key)
-                                    showDialog = false
-                                }
-                                .padding(12.dp)
-                        )
+                    options.keys.forEach { key ->
+                        itemContent(key) {
+                            onSelectedChange(key)
+                            showDialog = false
+                        }
                     }
                 }
             }
