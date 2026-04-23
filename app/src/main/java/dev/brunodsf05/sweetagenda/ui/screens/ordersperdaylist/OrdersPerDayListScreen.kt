@@ -1,7 +1,6 @@
 package dev.brunodsf05.sweetagenda.ui.screens.ordersperdaylist
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -263,24 +262,28 @@ private fun OrderCard(
                 }
             }
 
-            if (!order.deliveryAddress.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Rounded.Place,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.secondary
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = order.deliveryAddress,
-                        style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+            Spacer(modifier = Modifier.height(4.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Rounded.Place,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.secondary
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = order.deliveryAddress ?: t(R.string.screen_ordersperdaylist_card_deliveryaddress_notwritten),
+                    style = MaterialTheme.typography.bodyMedium.let {
+                        if (order.deliveryAddress is String)
+                            it
+                        else
+                            it.copy(color = MaterialTheme.colorScheme.surfaceVariant)
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
+
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
